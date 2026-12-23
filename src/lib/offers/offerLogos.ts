@@ -425,6 +425,7 @@ const SLUG_TO_LOGO_PATH: Record<string, string> = {
   'haikei-svg-shapes-backgrounds': '/logos/brand-haikei.webp',
 
   // Developer Tools
+  'ax-engine-sglang-replay': '/logos/ax-engine-sglang.png',
   'github-free': '/logos/github.svg',
   'maxgrowth-ai-search-tools': '/logos/brand-maxgrowth.webp',
   'kunavo-api-error-diagnoser': '/logos/brand-kunavo.png',

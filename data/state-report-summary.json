@@ -1,26 +1,26 @@
 {
-  "totalOffers": 8516,
+  "totalOffers": 8517,
   "verifiedCount": 8320,
-  "needsReviewCount": 196,
+  "needsReviewCount": 197,
   "cardRequiredCounts": {
     "not_required": 8477,
     "required": 27,
-    "unknown": 12
+    "unknown": 13
   },
   "phoneCounts": {
     "not_required": 0,
     "required": 2,
-    "unknown": 8514
+    "unknown": 8515
   },
   "kycCounts": {
     "not_required": 0,
     "required": 8,
-    "unknown": 8508
+    "unknown": 8509
   },
   "evidenceTypeCounts": {
     "pricing_doc": 187,
     "docs": 1032,
-    "github_repo": 7243,
+    "github_repo": 7244,
     "other": 54
   },
   "llmStats": {
@@ -109,9 +109,9 @@
     {
       "slug": "developer-tools",
       "name": "Developer Tools",
-      "total": 141,
+      "total": 142,
       "verified": 141,
-      "needsReview": 0,
+      "needsReview": 1,
       "noCard": 131
     },
     {
