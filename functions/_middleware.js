@@ -35,6 +35,8 @@ const NON_CANONICAL_HOSTS = new Set([
   'www.freestack.io',
   'freestack.dev',
   'www.freestack.dev',
+  'thefreestack.dev',
+  'www.thefreestack.dev',
   // Default Pages subdomain: cannot be removed from the project, so 301 it
   // to the apex — thefreestack.com is the only host that should serve content
   // (analytics beacon is host-regex based and unaffected by this redirect).
@@ -374,7 +376,15 @@ export async function onRequest(context) {
     return response;
   }
 
-  if (isHtml && search.length > 1 && !response.headers.has('X-Robots-Tag')) {
+  const hasCompareQueryParams =
+    requestUrl !== null &&
+    requestUrl.pathname.replace(/\/+$/, '') === '/compare' &&
+    ['a', 'b', 'c', 'q'].some((param) => requestUrl.searchParams.has(param));
+
+  if (
+    isHtml &&
+    (hasCompareQueryParams || (search.length > 1 && !response.headers.has('X-Robots-Tag')))
+  ) {
     const nextResponse = new Response(response.body, response);
     nextResponse.headers.set('X-Robots-Tag', 'noindex, follow');
     mergeVaryAccept(nextResponse.headers);

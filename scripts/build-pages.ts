@@ -2,6 +2,8 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import path from 'node:path';
+import zlib from 'node:zlib';
+import { buildPickerIndexPayload } from '../src/lib/compare/pickerSchema.ts';
 import {
   loadCategoriesFromDisk,
   loadOffersFromDisk,
@@ -448,6 +450,13 @@ async function main() {
     };
   });
   writeFileEnsureDir(path.join(dataDir, 'catalog-index.json'), JSON.stringify(indexOffers));
+  const pickerIndexBuf = Buffer.from(
+    JSON.stringify(buildPickerIndexPayload(catalogIndex.fullOffers)),
+    'utf-8'
+  );
+  const pickerIndexRawKB = (pickerIndexBuf.byteLength / 1024).toFixed(1);
+  const pickerIndexGzipKB = (zlib.gzipSync(pickerIndexBuf, { level: 9 }).byteLength / 1024).toFixed(1);
+  writeFileEnsureDir(path.join(dataDir, 'picker-index.json'), pickerIndexBuf);
   const reportStats = computeStateReportStats(offers, categories);
   writeFileEnsureDir(
     path.join(dataDir, 'free-tier-state-2026.json'),
@@ -789,6 +798,7 @@ async function main() {
   console.log(`  Site URL:          ${SITE_URL}`);
   console.log(`  Pre-rendered HTML: ${htmlCount.toLocaleString('en-US')} pages`);
   console.log(`  Detail shards:     ${detailBuckets.size} buckets`);
+  console.log(`  Picker index:      ${pickerIndexRawKB} KB raw / ${pickerIndexGzipKB} KB gzip`);
   console.log(`  Total files:       ${allFiles.length.toLocaleString('en-US')} / ${CF_MAX_FILES.toLocaleString('en-US')} (Cloudflare Pages limit)`);
   console.log(`  Largest file:      ${(largestFile.size / 1048576).toFixed(2)} MB (${path.relative(OUT_DIR, largestFile.path)}) / 25.00 MB limit`);
   console.log(`  Total output size: ${(totalBytes / 1048576).toFixed(1)} MB`);
@@ -839,6 +849,7 @@ async function main() {
     'api/health',
     'api/quality-report',
     '_data/catalog-index.json',
+    '_data/picker-index.json',
     '_data/badge-index.json',
     '_data/collection-summaries.json',
   ];

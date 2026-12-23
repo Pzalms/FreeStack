@@ -223,7 +223,14 @@ describe('FreeStack Server Security & API Hardening (Phase 2 & 6)', () => {
   });
 
   it('301-redirects www/legacy production hosts to the configured canonical origin', async () => {
-    for (const host of ['www.thefreestack.com', 'freestack.ai.studio', 'freestack.io', 'freestack.dev']) {
+    for (const host of [
+      'www.thefreestack.com',
+      'freestack.ai.studio',
+      'freestack.io',
+      'freestack.dev',
+      'thefreestack.dev',
+      'www.thefreestack.dev',
+    ]) {
       const res = await fetch(`${baseUrl}/collections?x=1`, {
         redirect: 'manual',
         headers: { 'X-Forwarded-Host': host },
@@ -268,6 +275,15 @@ describe('FreeStack Server Security & API Hardening (Phase 2 & 6)', () => {
 
     const filteredExploreMeta = resolveRouteMeta('/explore', true, 'https://freestack.example.com', offerBySlug, categoryBySlug);
     assert.equal(filteredExploreMeta.robots, 'noindex, follow');
+
+    const bareCompareMeta = resolveRouteMeta('/compare', false, 'https://freestack.example.com', offerBySlug, categoryBySlug);
+    assert.match(bareCompareMeta.robots, /^index, follow/);
+
+    const filteredCompareMeta = resolveRouteMeta('/compare', true, 'https://freestack.example.com', offerBySlug, categoryBySlug);
+    assert.equal(filteredCompareMeta.robots, 'noindex, follow');
+
+    const curatedCompareMeta = resolveRouteMeta('/compare/supabase-vs-neon', false, 'https://freestack.example.com', offerBySlug, categoryBySlug);
+    assert.match(curatedCompareMeta.robots, /^index, follow/);
 
     const unknownMeta = resolveRouteMeta('/nonexistent-route-xyz', false, 'https://freestack.example.com', offerBySlug, categoryBySlug);
     assert.equal(unknownMeta.status, 404);

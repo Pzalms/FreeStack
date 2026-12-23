@@ -1,0 +1,68 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "photopea-free-editor",
+      "name": "Photopea Online Photo Editor",
+      "slug": "photopea-free-editor",
+      "provider": "Photopea",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "design-creative",
+      "subcategory": "UI & Graphic Design",
+      "resource_type": "developer_tool",
+      "pricing_model": "free_tier",
+      "tags": ["Photo Editor", "PSD", "Photoshop Alternative", "Browser", "No Account", "No Card"]
+    },
+    "description": "Free ad-supported browser image editor supporting PSD, AI, XD, PDF, and RAW files locally on your device with no uploads, no watermarks, and no account or credit card required.",
+    "access": {
+      "free_limits": [
+        { "name": "Full core editing suite (PSD/AI/XD/PDF/RAW)", "value": "Free, no watermarks, ad-supported", "period": "ongoing" },
+        { "name": "Undo history, PeaDrive & AI credits", "value": "Limited vs Premium ($5/mo)", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "No account or credit card required; side-banner ads fund the free tier."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "No charges on Free tier." },
+      "restrictions": [
+        "Displays side-banner ads unless upgraded to Premium (~$5/mo).",
+        "Check third-party licenses separately for imported stock photos, fonts, or mockups."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Available in any modern web browser without registration."
+    },
+    "links": {
+      "official": "https://www.photopea.com/",
+      "signup": null,
+      "documentation": "https://www.photopea.com/learn/",
+      "pricing": "https://www.photopea.com/"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-photopea", "url": "https://www.photopea.com/", "source_type": "official_docs", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-photopea", "field_path": "description", "quote": "There are no uploads. Photopea runs on your device, using your CPU and your GPU. All files open instantly, and never leave your device.", "confidence": "high", "notes": "Verbatim from photopea.com (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on photopea.com."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "docs",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  }
+]

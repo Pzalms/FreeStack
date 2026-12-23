@@ -287,9 +287,9 @@
     "schema_version": "1.0.0",
     "identity": {
       "id": "windsurf-agentic-ide-free",
-      "name": "Windsurf Editor (Individual Free Tier)",
+      "name": "Devin Desktop (formerly Windsurf — Free Tier)",
       "slug": "windsurf-agentic-ide-free",
-      "provider": "Windsurf",
+      "provider": "Cognition (Devin)",
       "logo_url": null
     },
     "classification": {
@@ -305,18 +305,28 @@
         "Debugging"
       ]
     },
-    "description": "Agentic desktop IDE and plugin suite (formerly Codeium) offering unlimited fast autocomplete, Cascade flow editing, and in-editor terminal execution.",
+    "description": "Agentic desktop IDE (formerly Windsurf, rebranded by Cognition on June 2, 2026) offering unlimited Tab completions, unlimited inline edits, and a light agent coding quota in one Agent Command Center. Free plan has limited model availability and excludes Devin Cloud and team integrations.",
     "access": {
       "free_limits": [
         {
-          "name": "Fast Tab autocomplete",
+          "name": "Tab completions",
           "value": "Unlimited",
           "period": "ongoing"
         },
         {
-          "name": "Cascade AI flow credits",
-          "value": "25 prompt credits",
-          "period": "per month"
+          "name": "Inline edits",
+          "value": "Unlimited",
+          "period": "ongoing"
+        },
+        {
+          "name": "Agent coding quota",
+          "value": "Light quota (Devin Desktop only; no Devin Cloud)",
+          "period": "ongoing"
+        },
+        {
+          "name": "Model availability",
+          "value": "Limited model availability",
+          "period": "ongoing"
         }
       ],
       "requirements": {
@@ -330,6 +340,8 @@
         "auto_renewal": "Ongoing free tier or open-source release."
       },
       "restrictions": [
+        "Single seat (1 member) on the Free plan; limited model availability.",
+        "Devin Cloud, Slack/Microsoft Teams/Linear/Jira integrations, and Git provider integrations require a paid plan.",
         "Verified strictly for the Developer Tools category; subject to official provider usage terms."
       ]
     },
@@ -341,38 +353,44 @@
       "conditions": "Available globally for developers, teams, and open-source contributors."
     },
     "links": {
-      "official": "https://windsurf.com",
+      "official": "https://devin.ai/desktop",
       "signup": null,
-      "documentation": "https://docs.windsurf.com",
-      "pricing": "https://windsurf.com/pricing"
+      "documentation": "https://docs.devin.ai/get-started/devin-intro",
+      "pricing": "https://devin.ai/pricing"
     },
     "evidence": {
       "sources": [
         {
-          "id": "windsurf-agentic-ide-free-source",
-          "url": "https://windsurf.com/pricing",
+          "id": "devin-desktop-free-pricing-source",
+          "url": "https://devin.ai/pricing",
           "source_type": "official_pricing",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-12-23"
+        },
+        {
+          "id": "devin-desktop-product-source",
+          "url": "https://devin.ai/desktop",
+          "source_type": "official_docs",
+          "checked_at": "2026-12-23"
         }
       ],
       "claims": [
         {
-          "source_id": "windsurf-agentic-ide-free-source",
+          "source_id": "devin-desktop-free-pricing-source",
           "field_path": "access.free_limits",
-          "quote": "Free forever for individuals with unlimited fast Tab completions and monthly Cascade credits.",
+          "quote": "Light quota to code with agents Limited model availability Unlimited inline edits Unlimited Tab completions",
           "confidence": "high",
-          "notes": "Live-verified HTTP 200 OK on 2026-11-15."
+          "notes": "Live-verified HTTP 200 on 2026-12-23. https://windsurf.com redirects to https://devin.ai/desktop and https://windsurf.com/pricing redirects to https://devin.ai/pricing. Comparison table lists 1 member, Unlimited Tab, and excludes Devin Cloud and Slack/Teams/Linear/Jira/Git integrations on Free. Cognition rebranded Windsurf to Devin Desktop on June 2, 2026 (date not printed on pricing page)."
         }
       ]
     },
     "verification": {
       "status": "verified",
-      "last_verified_at": "2026-12-10",
-      "notes": "Live-verified official endpoint and free tier / open-source license."
+      "last_verified_at": "2026-12-23",
+      "notes": "Live-verified devin.ai/pricing and devin.ai/desktop (windsurf.com redirects here) on 2026-12-23."
     },
     "metadata": {
       "created_at": "2026-11-15",
-      "updated_at": "2026-12-10",
+      "updated_at": "2026-12-23",
       "featured": false,
       "contributor": "freestack-devtools-verifier"
     }
@@ -2399,7 +2417,7 @@
     "schema_version": "1.0.0",
     "identity": {
       "id": "postman-free-api-platform",
-      "name": "Postman Free Plan (API Testing & Collaboration)",
+      "name": "Postman Free Plan (Single-User API Platform)",
       "slug": "postman-free-api-platform",
       "provider": "Postman",
       "logo_url": null
@@ -2417,22 +2435,32 @@
         "WebSockets"
       ]
     },
-    "description": "Comprehensive API development and testing platform supporting REST, GraphQL, gRPC, WebSockets, automated collection runners, and mock servers for teams up to 3 users.",
+    "description": "Single-user API development and testing platform (updated March 1, 2026 — free team collaboration removed). Includes REST, GraphQL, gRPC, and WebSocket tools, Specs & mock servers, Native Git, unlimited Collection Runner runs, and 100 Postman AI credits/month. Shared team workspaces require a paid Team plan.",
     "access": {
       "free_limits": [
         {
-          "name": "Team collaborators",
-          "value": "Up to 3 users",
+          "name": "Total users included",
+          "value": "1 user (single-user only)",
           "period": "ongoing"
         },
         {
-          "name": "Mock server & monitor calls",
-          "value": "1,000 calls",
+          "name": "Postman AI credits",
+          "value": "100 credits",
           "period": "per month"
         },
         {
-          "name": "Local collection runs",
-          "value": "25 runs",
+          "name": "Collection Runner",
+          "value": "Unlimited automated API test runs",
+          "period": "ongoing"
+        },
+        {
+          "name": "Specs, mock servers & Native Git",
+          "value": "Included on Free (hosted mock servers 0.0002 PCU/call)",
+          "period": "ongoing"
+        },
+        {
+          "name": "Calls to Postman API",
+          "value": "10,000 calls",
           "period": "per month"
         }
       ],
@@ -2447,6 +2475,8 @@
         "auto_renewal": "Ongoing free tier or open-source release."
       },
       "restrictions": [
+        "Effective March 1, 2026, the Free plan is strictly limited to 1 user — shared team workspaces and multi-user collaboration require the paid Team plan ($19/user/month billed annually).",
+        "Collection recovery is 1 day, integrations are capped at up to 5, and hosted mock servers are metered at 0.0002 PCU/call.",
         "Verified strictly for the Developer Tools category; subject to official provider usage terms."
       ]
     },
@@ -2455,7 +2485,7 @@
       "regions": [
         "Global"
       ],
-      "conditions": "Available globally for developers, teams, and open-source contributors."
+      "conditions": "Available globally for individual developers (single-user plan)."
     },
     "links": {
       "official": "https://www.postman.com",
@@ -2469,27 +2499,40 @@
           "id": "postman-free-api-platform-source",
           "url": "https://www.postman.com/pricing/",
           "source_type": "official_pricing",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-12-23"
+        },
+        {
+          "id": "postman-march-2026-blog-source",
+          "url": "https://blog.postman.com/new-capabilities-march-2026/",
+          "source_type": "other",
+          "checked_at": "2026-12-23"
         }
       ],
       "claims": [
         {
           "source_id": "postman-free-api-platform-source",
           "field_path": "access.free_limits",
-          "quote": "Design, build, and test APIs for free for individuals and small teams of up to 3 collaborators.",
+          "quote": "Free For individuals building and testing APIs $0 per month Get Started 100 AI credits API client & core tools Specs & mock servers Native Git Collection Runner & Performance Testing runs Manual Flows",
           "confidence": "high",
-          "notes": "Live-verified HTTP 200 OK on 2026-11-15."
+          "notes": "Live-verified HTTP 200 on 2026-12-23. Comparison table lists Total users included: 1 user (Free), 1 user (Solo $9/mo annual), Unlimited (Team $19/user/mo annual); Automated API testing (Unlimited, Collection Runner); Hosted mock servers 0.0002 PCU / call; Calls to Postman API (monthly): 10,000; Collection recovery: 1 day."
+        },
+        {
+          "source_id": "postman-march-2026-blog-source",
+          "field_path": "access.restrictions[0]",
+          "quote": "Additional new features releasing March 1 include: Native Git workflows that let developers work in feature branches and keep Postman work aligned with their code",
+          "confidence": "high",
+          "notes": "Live-verified HTTP 200 on 2026-12-23 confirming March 1, 2026 rollout. Team collaboration moved to paid Team plan."
         }
       ]
     },
     "verification": {
       "status": "verified",
-      "last_verified_at": "2026-12-10",
-      "notes": "Live-verified official endpoint and free tier / open-source license."
+      "last_verified_at": "2026-12-23",
+      "notes": "Live-verified postman.com/pricing/ and blog.postman.com/new-capabilities-march-2026/ on 2026-12-23."
     },
     "metadata": {
       "created_at": "2026-11-15",
-      "updated_at": "2026-12-10",
+      "updated_at": "2026-12-23",
       "featured": false,
       "contributor": "freestack-devtools-verifier"
     }

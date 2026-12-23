@@ -1,30 +1,30 @@
 {
-  "totalOffers": 8480,
-  "verifiedCount": 8284,
+  "totalOffers": 8516,
+  "verifiedCount": 8320,
   "needsReviewCount": 196,
   "cardRequiredCounts": {
-    "not_required": 8441,
+    "not_required": 8477,
     "required": 27,
     "unknown": 12
   },
   "phoneCounts": {
     "not_required": 0,
     "required": 2,
-    "unknown": 8478
+    "unknown": 8514
   },
   "kycCounts": {
     "not_required": 0,
-    "required": 7,
-    "unknown": 8473
+    "required": 8,
+    "unknown": 8508
   },
   "evidenceTypeCounts": {
-    "pricing_doc": 166,
-    "docs": 1023,
-    "github_repo": 7237,
+    "pricing_doc": 187,
+    "docs": 1032,
+    "github_repo": 7243,
     "other": 54
   },
   "llmStats": {
-    "total": 109,
+    "total": 116,
     "rpm": {
       "count": 45,
       "min": 12,
@@ -61,10 +61,10 @@
     {
       "slug": "ai-ml",
       "name": "AI Models",
-      "total": 109,
-      "verified": 108,
+      "total": 116,
+      "verified": 115,
       "needsReview": 1,
-      "noCard": 109
+      "noCard": 116
     },
     {
       "slug": "mcp",
@@ -77,26 +77,26 @@
     {
       "slug": "apis-integrations",
       "name": "APIs",
-      "total": 2427,
-      "verified": 2232,
+      "total": 2429,
+      "verified": 2234,
       "needsReview": 195,
-      "noCard": 2426
+      "noCard": 2428
     },
     {
       "slug": "design-creative",
       "name": "Frontend & Design Tools",
-      "total": 107,
-      "verified": 107,
+      "total": 108,
+      "verified": 108,
       "needsReview": 0,
-      "noCard": 107
+      "noCard": 108
     },
     {
       "slug": "cloud-hosting",
       "name": "Cloud & Hosting",
-      "total": 107,
-      "verified": 107,
+      "total": 108,
+      "verified": 108,
       "needsReview": 0,
-      "noCard": 85
+      "noCard": 86
     },
     {
       "slug": "databases-backend",
@@ -109,10 +109,10 @@
     {
       "slug": "developer-tools",
       "name": "Developer Tools",
-      "total": 123,
-      "verified": 123,
+      "total": 141,
+      "verified": 141,
       "needsReview": 0,
-      "noCard": 113
+      "noCard": 131
     },
     {
       "slug": "learning",
@@ -141,10 +141,10 @@
     {
       "slug": "productivity-collaboration",
       "name": "Productivity & Collaboration",
-      "total": 126,
-      "verified": 126,
+      "total": 133,
+      "verified": 133,
       "needsReview": 0,
-      "noCard": 126
+      "noCard": 133
     }
   ],
   "latestVerifiedAt": "2026-12-23"

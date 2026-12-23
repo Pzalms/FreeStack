@@ -18,8 +18,13 @@ export interface StackLayerCopy {
 export function buildStackLayerCopy(
   stack: StackBlueprintDefinition,
   offersBySlug: Record<string, Offer>,
+  selectedSlugs?: ReadonlySet<string>,
 ): StackLayerCopy[] {
-  return stack.layers.map((layer) => {
+  const layers =
+    selectedSlugs !== undefined
+      ? stack.layers.filter((layer) => selectedSlugs.has(layer.slug))
+      : stack.layers;
+  return layers.map((layer) => {
     const offer = offersBySlug[layer.slug];
     const name = offer ? offer.identity.name : layer.slug.replace(/-/g, ' ');
     const provider = offer ? offer.identity.provider : 'FreeStack';
@@ -37,8 +42,9 @@ export function buildStackLayerCopy(
 export function buildStackCopyMarkdown(
   stack: StackBlueprintDefinition,
   offersBySlug: Record<string, Offer>,
+  selectedSlugs?: ReadonlySet<string>,
 ): string {
-  const layers = buildStackLayerCopy(stack, offersBySlug);
+  const layers = buildStackLayerCopy(stack, offersBySlug, selectedSlugs);
   const lines: string[] = [
     `# ${stack.heading}`,
     '',
@@ -55,7 +61,7 @@ export function buildStackCopyMarkdown(
       `${idx + 1}. **${layer.role}** — [${layer.name}](${layer.offerUrl}) by ${layer.provider}`,
     );
     lines.push(`   ${layer.why}`);
-    lines.push(`   ![${layer.name} �?" FreeStack status](${layer.badgeUrl})`);
+    lines.push(`   ![${layer.name} — FreeStack status](${layer.badgeUrl})`);
     lines.push('');
   }
 

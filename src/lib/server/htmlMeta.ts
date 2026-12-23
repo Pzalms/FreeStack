@@ -29,7 +29,9 @@ import {
   clampText,
 } from '../seo/faqs.ts';
 import {
+  CUSTOM_ALT_OG_SLUGS,
   CUSTOM_COLLECTION_OG_SLUGS,
+  CUSTOM_COMPARE_OG_SLUGS,
   CUSTOM_OFFER_OG_SLUGS,
   CUSTOM_REPORT_OG_SLUGS,
   CUSTOM_STACK_OG_SLUGS,
@@ -283,7 +285,9 @@ export function resolveRouteMeta(
 
   if (Object.prototype.hasOwnProperty.call(STATIC_ROUTES, normalizedPath)) {
     const spec = STATIC_ROUTES[normalizedPath];
-    const shouldNoIndex = Boolean(spec.noindex) || (normalizedPath === '/explore' && hasQueryParams);
+    const shouldNoIndex =
+      Boolean(spec.noindex) ||
+      ((normalizedPath === '/explore' || normalizedPath === '/compare') && hasQueryParams);
     const categoryList = Array.from(categoryBySlug.values());
     return {
       status: 200,
@@ -981,6 +985,12 @@ export function resolveRouteMeta(
         description: hub.description,
         canonicalUrl,
         robots: hasQueryParams ? 'noindex, follow' : INDEX_ROBOTS,
+        ...(CUSTOM_ALT_OG_SLUGS.has(hub.slug)
+          ? {
+              ogImagePath: `/og/alt-${hub.slug}.png`,
+              ogImageAlt: `Free ${hub.targetName} Alternatives — FreeStack`,
+            }
+          : {}),
         jsonLd: {
           '@context': 'https://schema.org',
           '@graph': [
@@ -1030,6 +1040,12 @@ export function resolveRouteMeta(
         description: hub.description,
         canonicalUrl,
         robots: hasQueryParams ? 'noindex, follow' : INDEX_ROBOTS,
+        ...(CUSTOM_COMPARE_OG_SLUGS.has(hub.slug)
+          ? {
+              ogImagePath: `/og/compare-${hub.slug}.png`,
+              ogImageAlt: `${hub.heading} — FreeStack`,
+            }
+          : {}),
         jsonLd: {
           '@context': 'https://schema.org',
           '@graph': [

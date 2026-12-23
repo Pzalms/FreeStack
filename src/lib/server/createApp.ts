@@ -54,6 +54,7 @@ import {
   STACK_BLUEPRINTS,
 } from '../seo/seoHubs.ts';
 import { buildChangelogRss } from '../changelog.ts';
+import { buildPickerIndexPayload } from '../compare/pickerSchema.ts';
 import {
   BRAND_LONG_DESCRIPTION,
   BRAND_SHORT_DESCRIPTION,
@@ -573,6 +574,8 @@ export function createApp(options: CreateAppOptions) {
     'www.freestack.io',
     'freestack.dev',
     'www.freestack.dev',
+    'thefreestack.dev',
+    'www.thefreestack.dev',
   ]);
   const canonicalHost = (() => {
     try {
@@ -605,6 +608,13 @@ export function createApp(options: CreateAppOptions) {
       cachedQualityReport = generateDataQualityReport(offers, categories);
     }
     return cachedQualityReport;
+  };
+  let cachedPickerIndexJson: string | null = null;
+  const getPickerIndexJson = () => {
+    if (!cachedPickerIndexJson) {
+      cachedPickerIndexJson = JSON.stringify(buildPickerIndexPayload(catalogIndex.fullOffers));
+    }
+    return cachedPickerIndexJson;
   };
   const cachedSitemapIndexByOrigin = new Map<string, string>();
   const getSitemapIndexXml = (origin: string) => {
@@ -1630,6 +1640,24 @@ export function createApp(options: CreateAppOptions) {
         unavailable: qualityReport.unavailableCount,
       },
       registeredSources: sourceRegistry.sources.length,
+    });
+  });
+
+  // Compact lazy picker index for /compare and /alternatives instant search
+  app.all('/api/picker-index', offersApiLimiter, (req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      res.setHeader('Allow', 'GET, HEAD');
+      res.status(405).json({ error: 'Method not allowed' });
+      return;
+    }
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD');
+    next();
+  });
+
+  app.get('/api/picker-index', (req, res) => {
+    sendCompressedPayload(req, res, 'application/json; charset=utf-8', getPickerIndexJson(), {
+      cacheControl: 'public, max-age=300, stale-while-revalidate=86400',
     });
   });
 

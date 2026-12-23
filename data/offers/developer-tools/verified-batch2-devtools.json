@@ -1,0 +1,1187 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "github-copilot-free",
+      "name": "GitHub Copilot Free",
+      "slug": "github-copilot-free",
+      "provider": "GitHub",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "IDEs & Editors",
+      "resource_type": "developer_tool",
+      "pricing_model": "free_tier",
+      "tags": ["AI Coding", "Copilot", "VS Code", "GitHub", "No Card"]
+    },
+    "description": "GitHub's no-card individual free plan offering 2,000 code completions/month with entry-level models and credit-based chat/agent access under GitHub's June 2026 AI Credits model.",
+    "access": {
+      "free_limits": [
+        { "name": "Code completions", "value": "2,000 completions/month (entry-level models)", "period": "per month" },
+        { "name": "Chat & agent requests", "value": "Metered via GitHub AI Credits (free allowance varies; check docs)", "period": "per month" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required on GitHub Copilot Free for individual personal accounts."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "No charges unless upgraded to Pro ($10/mo)." },
+      "restrictions": [
+        "Transitioned June 1, 2026 from flat 50 chat requests/mo to token-based GitHub AI Credits; exact free monthly credit figure is intentionally unstated here until published consistently.",
+        "Public-code-matching filter is excluded from Free (requires Business/Enterprise for org IP compliance); opt out of training manually in settings."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global (except sanctioned territories)"],
+      "conditions": "Individual personal GitHub accounts (verified students receive Copilot Pro free via GitHub Education)."
+    },
+    "links": {
+      "official": "https://github.com/features/copilot/plans",
+      "signup": "https://github.com/features/copilot/plans",
+      "documentation": "https://docs.github.com/en/copilot/get-started/plans",
+      "pricing": "https://github.com/features/copilot/plans"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-gh-copilot-plans", "url": "https://github.com/features/copilot/plans", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-gh-copilot-plans", "field_path": "access.free_limits[0].value", "quote": "GitHub Copilot Free users are limited to 2,000 completions and access to entry level models per month.", "confidence": "high", "notes": "Verbatim from github.com/features/copilot/plans (200 OK)." },
+        { "source_id": "src-gh-copilot-plans", "field_path": "access.free_limits[1].value", "quote": "You use credits when you chat with Copilot and work with agents.", "confidence": "high", "notes": "Verbatim from github.com/features/copilot/plans; no unverified free credit count claimed." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on github.com/features/copilot/plans."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "google-antigravity-free",
+      "name": "Google Antigravity Free",
+      "slug": "google-antigravity-free",
+      "provider": "Google",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "IDEs & Editors",
+      "resource_type": "developer_tool",
+      "pricing_model": "free_tier",
+      "tags": ["AI IDE", "Agentic Coding", "Google", "CLI", "No Card"]
+    },
+    "description": "Google's agentic IDE and CLI offering a no-card Free Individual tier with unlimited inline Tab completions and a baseline weekly-refreshed agent quota.",
+    "access": {
+      "free_limits": [
+        { "name": "Inline Tab completions", "value": "Unlimited", "period": "ongoing" },
+        { "name": "Agent workflow quota", "value": "Baseline complexity-weighted weekly allowance (baseline models)", "period": "weekly" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required for Free Individual tier using a personal Google Account."
+      },
+      "commercial_use": "restricted",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "No charges on Free Individual tier." },
+      "restrictions": [
+        "Personal Google Accounts only; organizational governance and no-training defaults require Google Workspace/Gemini Team or Google Cloud.",
+        "Rate limits and model availability vary by plan and task complexity."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global (supported countries)"],
+      "conditions": "Personal Google Account required for Free Individual tier."
+    },
+    "links": {
+      "official": "https://antigravity.google/",
+      "signup": "https://antigravity.google/",
+      "documentation": "https://antigravity.google/",
+      "pricing": "https://antigravity.google/pricing/"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-antigravity-pricing", "url": "https://antigravity.google/pricing/", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-antigravity-pricing", "field_path": "access.free_limits", "quote": "Start building for free, scale daily agent workflows with Google AI Pro or Ultra, or deploy organization-wide on Google Cloud.", "confidence": "high", "notes": "Verbatim from antigravity.google/pricing/ (200 OK)." },
+        { "source_id": "src-antigravity-pricing", "field_path": "access.restrictions", "quote": "Rate limits and AI credit pools vary by plan, trial status, and task complexity.", "confidence": "high", "notes": "Verbatim from antigravity.google/pricing/." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on antigravity.google/pricing/."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "kiro-free",
+      "name": "Kiro AI IDE Free",
+      "slug": "kiro-free",
+      "provider": "AWS",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "IDEs & Editors",
+      "resource_type": "developer_tool",
+      "pricing_model": "free_tier",
+      "tags": ["AI IDE", "Spec-Driven", "AWS", "No Card"]
+    },
+    "description": "AWS's spec-driven agentic IDE offering a perpetual free tier with 50 credits/month for vibe mode, spec mode, task execution, and agent hooks.",
+    "access": {
+      "free_limits": [
+        { "name": "Monthly credits", "value": "50 credits/month (no rollover)", "period": "per month" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required for the Free tier; Pro ($20/mo) and higher are paid."
+      },
+      "commercial_use": "unknown",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Usage resets monthly; unused credits do not roll over." },
+      "restrictions": [
+        "Unavailable for Enterprise accounts or AWS GovCloud (US) Regions.",
+        "Students verified via SheerID may qualify separately for 1,000 credits/mo for 1 year."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global (excl. AWS GovCloud US)"],
+      "conditions": "Individual accounts; excluded from Enterprise and GovCloud."
+    },
+    "links": {
+      "official": "https://kiro.dev/",
+      "signup": "https://kiro.dev/pricing/",
+      "documentation": "https://kiro.dev/pricing/",
+      "pricing": "https://kiro.dev/pricing/"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-kiro-pricing", "url": "https://kiro.dev/pricing/", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-kiro-pricing", "field_path": "access.free_limits[0].value", "quote": "Flexible pricing tiers for developers: Free tier with 50 credits, Pro at $20/month, Pro+ at $40/month, Pro Max at $100/month, and Power at $200/month.", "confidence": "high", "notes": "Verbatim meta description from kiro.dev/pricing/ (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on kiro.dev/pricing/."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "trae-free",
+      "name": "TRAE AI IDE Free",
+      "slug": "trae-free",
+      "provider": "ByteDance",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "IDEs & Editors",
+      "resource_type": "developer_tool",
+      "pricing_model": "free_tier",
+      "tags": ["AI IDE", "Autocomplete", "ByteDance", "No Card"]
+    },
+    "description": "Free-tier AI code editor from ByteDance offering limited monthly autocomplete (CUE), Auto mode, 2 concurrent cloud tasks, and a one-time non-recurring starter model usage allowance.",
+    "access": {
+      "free_limits": [
+        { "name": "CUE autocompletions", "value": "5,000/month (Limited Autocomplete)", "period": "per month" },
+        { "name": "Concurrent cloud tasks", "value": "2 tasks (Auto mode, standard queue)", "period": "concurrent" },
+        { "name": "Basic model usage allowance", "value": "One-time non-recurring starter credit", "period": "one-time" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required on the Free tier."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Free tier ongoing; starter model usage allowance is one-time only." },
+      "restrictions": [
+        "Starter model allowance is one-time and non-recurring.",
+        "Interaction data may improve models by default unless Privacy Mode is enabled."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global (supported countries)"],
+      "conditions": "Open to individual developers; toggle Privacy Mode for proprietary code."
+    },
+    "links": {
+      "official": "https://www.trae.ai/pricing",
+      "signup": "https://www.trae.ai/pricing",
+      "documentation": "https://www.trae.ai/pricing",
+      "pricing": "https://www.trae.ai/pricing"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-trae-pricing", "url": "https://www.trae.ai/pricing", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-trae-pricing", "field_path": "access.free_limits", "quote": "Get started for Free. Upgrade to increase limits.", "confidence": "high", "notes": "Verbatim meta description from trae.ai/pricing (200 OK); Limited Autocomplete verified on page." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on www.trae.ai/pricing."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "lovable-free",
+      "name": "Lovable Free",
+      "slug": "lovable-free",
+      "provider": "Lovable",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "Build Tools, Bundlers & Runtimes",
+      "resource_type": "developer_tool",
+      "pricing_model": "free_tier",
+      "tags": ["AI App Builder", "Vibe Coding", "No Card", "Web Apps"]
+    },
+    "description": "AI full-stack web app builder offering 5 daily build credits (up to 30/month), 20 monthly Cloud credits, unlimited workspace collaborators, and up to 5 lovable.app subdomains.",
+    "access": {
+      "free_limits": [
+        { "name": "Build credits", "value": "5 daily credits (up to 30/month; daily expires end of day)", "period": "daily / monthly" },
+        { "name": "Cloud credits", "value": "20 Cloud credits/month + 1 connector credit/month", "period": "per month" },
+        { "name": "Collaborators", "value": "Unlimited workspace members", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required on the Free plan."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Daily build credits expire at the end of each day." },
+      "restrictions": [
+        "No custom domains on Free; displays Lovable badge and restricts publishing to invite-only (max 10 people/project) or public projects."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Available to individual builders and teams."
+    },
+    "links": {
+      "official": "https://lovable.dev/pricing",
+      "signup": "https://lovable.dev/",
+      "documentation": "https://lovable.dev/pricing",
+      "pricing": "https://lovable.dev/pricing"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-lovable-pricing", "url": "https://lovable.dev/pricing", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-lovable-pricing", "field_path": "access.free_limits", "quote": "The free plan includes a daily grant of 5 build credits (up to 30 a month), plus a monthly grant of 20 Cloud credits.", "confidence": "high", "notes": "Verbatim from lovable.dev/pricing (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on lovable.dev/pricing."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "bolt-new-free",
+      "name": "Bolt.new Free",
+      "slug": "bolt-new-free",
+      "provider": "StackBlitz",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "Build Tools, Bundlers & Runtimes",
+      "resource_type": "developer_tool",
+      "pricing_model": "free_tier",
+      "tags": ["AI App Builder", "Vibe Coding", "StackBlitz", "WebContainers", "No Card"]
+    },
+    "description": "StackBlitz's browser-based AI app builder offering 1M tokens/month capped at 300K tokens/day plus bolt.host subdomain hosting (10 GB bandwidth) with no credit card required.",
+    "access": {
+      "free_limits": [
+        { "name": "Daily token limit", "value": "300K tokens/day (~3 prompts; resets 00:00 UTC)", "period": "per day" },
+        { "name": "Monthly token cap", "value": "1M tokens/month (no rollover)", "period": "per month" },
+        { "name": "Free hosting (bolt.host)", "value": "10 GB bandwidth & ~333K reqs/month", "period": "per month" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required on the Free plan."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "No charges unless upgraded to Pro ($25/mo)." },
+      "restrictions": [
+        "Displays 'Made in Bolt' badge on Free projects; unused daily/monthly tokens do not roll over."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Generated code belongs to the user for personal or commercial use."
+    },
+    "links": {
+      "official": "https://bolt.new/pricing",
+      "signup": "https://bolt.new/",
+      "documentation": "https://bolt.new/pricing",
+      "pricing": "https://bolt.new/pricing"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-bolt-pricing", "url": "https://bolt.new/pricing", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-bolt-pricing", "field_path": "access.free_limits[0].value", "quote": "300K daily token limit (~3 prompts)", "confidence": "high", "notes": "Verbatim from bolt.new/pricing (200 OK)." },
+        { "source_id": "src-bolt-pricing", "field_path": "access.free_limits", "quote": "Build for free with usage and hosting limits.", "confidence": "high", "notes": "Verbatim from bolt.new/pricing." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on bolt.new/pricing."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "bolt-diy-open-source",
+      "name": "bolt.diy (Open-Source AI Builder)",
+      "slug": "bolt-diy-open-source",
+      "provider": "StackBlitz Labs",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "Build Tools, Bundlers & Runtimes",
+      "resource_type": "developer_tool",
+      "pricing_model": "open_source",
+      "tags": ["Open Source", "AI App Builder", "BYOK", "Ollama", "MIT", "No Card"]
+    },
+    "description": "MIT-licensed open-source BYOK alternative to Bolt.new supporting 22+ cloud and local LLM providers including Ollama, LM Studio, OpenRouter, Anthropic, OpenAI, and Google.",
+    "access": {
+      "free_limits": [
+        { "name": "Self-hosted software usage", "value": "Unlimited (BYOK API or local Ollama/LM Studio)", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "Zero subscription cost with local models (Ollama/LM Studio); cloud LLM APIs bill separately via your chosen provider."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Open-source MIT License." },
+      "restrictions": [
+        "Uses StackBlitz WebContainers API, which has separate commercial licensing terms for enterprise deployment."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Open to everyone under MIT License (note WebContainers enterprise terms)."
+    },
+    "links": {
+      "official": "https://github.com/stackblitz-labs/bolt.diy",
+      "signup": null,
+      "documentation": "https://github.com/stackblitz-labs/bolt.diy",
+      "pricing": null
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-bolt-diy", "url": "https://github.com/stackblitz-labs/bolt.diy", "source_type": "official_repo", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-bolt-diy", "field_path": "access.commercial_use", "quote": "bolt.diy is open-source under the MIT License. It utilizes the WebContainers API , which has specific commercial licensing terms for enterprise deployment.", "confidence": "high", "notes": "Verbatim from github.com/stackblitz-labs/bolt.diy README (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on stackblitz-labs/bolt.diy and LICENSE (MIT)."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "github_repo",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "v0-free",
+      "name": "v0 by Vercel Free",
+      "slug": "v0-free",
+      "provider": "Vercel",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "Build Tools, Bundlers & Runtimes",
+      "resource_type": "developer_tool",
+      "pricing_model": "free_tier",
+      "tags": ["AI UI Builder", "React", "Next.js", "Vercel", "No Card"]
+    },
+    "description": "Vercel's generative UI and full-stack app builder (now at v0.app) offering $5 in one-time starter credits for new users plus $2 of free daily credits on login.",
+    "access": {
+      "free_limits": [
+        { "name": "New user starter credits", "value": "$5 one-time credits", "period": "one-time" },
+        { "name": "Daily login credits", "value": "$2 free daily credits on login per user", "period": "daily" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required on the v0 Free plan."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "No charges on Free plan." },
+      "restrictions": [
+        "Generated code may be used commercially, but deploying live commercial apps on Vercel Hobby violates Vercel's non-commercial Hobby terms—host commercially elsewhere or upgrade to Vercel Pro.",
+        "Canonical domain moved from v0.dev to v0.app."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Available to individual accounts."
+    },
+    "links": {
+      "official": "https://v0.app/",
+      "signup": "https://v0.app/",
+      "documentation": "https://v0.app/pricing",
+      "pricing": "https://v0.app/pricing"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-v0-pricing", "url": "https://v0.app/pricing", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-v0-pricing", "field_path": "access.free_limits[0].value", "quote": "$5 in one-time credits for new users", "confidence": "high", "notes": "Verbatim from v0.app/pricing (200 OK)." },
+        { "source_id": "src-v0-pricing", "field_path": "access.free_limits[1].value", "quote": "$2 of free daily credits on login per user", "confidence": "high", "notes": "Verbatim from v0.app/pricing (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on v0.app/pricing (v0.dev redirects here)."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "replit-starter",
+      "name": "Replit Starter (Non-Commercial)",
+      "slug": "replit-starter",
+      "provider": "Replit",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "IDEs & Editors",
+      "resource_type": "developer_tool",
+      "pricing_model": "free_tier",
+      "tags": ["Cloud IDE", "AI Agent", "Non-Commercial", "No Card"]
+    },
+    "description": "Replit's free Starter plan for learning, evaluation, and personal prototypes with Free Mode AI chat and 1 published app (expires after 30 days unless republished). Commercial use requires Core or Pro.",
+    "access": {
+      "free_limits": [
+        { "name": "Published apps", "value": "1 published app (link expires in 30 days unless republished)", "period": "30-day cycle" },
+        { "name": "AI access", "value": "Free/Lite Mode only (no full builds or paid connectors)", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required on Starter Free."
+      },
+      "commercial_use": "restricted",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "No charges on Starter Free." },
+      "restrictions": [
+        "NON-COMMERCIAL ONLY: Intended for evaluation, learning, and personal prototypes; commercial/production deployments require Core ($20/mo) or Pro ($100/mo).",
+        "Displays 'Made with Replit' badge, 0 collaborator seats, and sleeps after ~5 minutes idle."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Personal learning and evaluation only; no commercial production hosting."
+    },
+    "links": {
+      "official": "https://replit.com/pricing",
+      "signup": "https://replit.com/",
+      "documentation": "https://replit.com/pricing",
+      "pricing": "https://replit.com/pricing"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-replit-pricing", "url": "https://replit.com/pricing", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-replit-pricing", "field_path": "access.free_limits", "quote": "See Replit's plans and pricing. Start free, or upgrade for more AI usage, collaborators, and features.", "confidence": "high", "notes": "Verbatim og:description from replit.com/pricing (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on replit.com/pricing; explicitly flagged non-commercial Starter restrictions."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "dyad-open-source",
+      "name": "Dyad Local AI App Builder",
+      "slug": "dyad-open-source",
+      "provider": "Dyad",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "IDEs & Editors",
+      "resource_type": "developer_tool",
+      "pricing_model": "open_source",
+      "tags": ["Open Source", "Local", "AI App Builder", "Apache-2.0", "BYOK", "No Account", "No Card"]
+    },
+    "description": "Free, local, open-source desktop AI app builder (Lovable/v0/Bolt alternative) with unlimited local projects, BYOK/Ollama support, and Basic Agent mode (20 messages/day). Core is Apache-2.0; src/pro/ is FSL source-available.",
+    "access": {
+      "free_limits": [
+        { "name": "Local projects & standard build mode", "value": "Unlimited (no signup required)", "period": "ongoing" },
+        { "name": "Basic Agent mode", "value": "20 messages/day", "period": "per day" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "Free desktop app with no signup or credit card required; BYOK API keys or local Ollama."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Open-source core; optional paid Pro ($20/mo) and Max ($79/mo)." },
+      "restrictions": [
+        "Core is Apache-2.0; files under src/pro/ carry a separate source-available license (no reselling Pro as a managed service)."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Generated apps owned by users for personal or commercial use."
+    },
+    "links": {
+      "official": "https://www.dyad.sh/",
+      "signup": null,
+      "documentation": "https://github.com/dyad-sh/dyad",
+      "pricing": "https://www.dyad.sh/"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-dyad-gh", "url": "https://github.com/dyad-sh/dyad", "source_type": "official_repo", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-dyad-gh", "field_path": "description", "quote": "Dyad is a local, open-source AI app builder. It's fast, private, and fully under your control — like Lovable, v0, or Bolt, but running right on your machine.", "confidence": "high", "notes": "Verbatim from github.com/dyad-sh/dyad (200 OK); LICENSE verified Apache-2.0 outside src/pro/." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on dyad.sh, github.com/dyad-sh/dyad, and LICENSE."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "github_repo",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "github-codespaces-free",
+      "name": "GitHub Codespaces Free",
+      "slug": "github-codespaces-free",
+      "provider": "GitHub",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "IDEs & Editors",
+      "resource_type": "developer_tool",
+      "pricing_model": "free_tier",
+      "tags": ["Cloud IDE", "GitHub", "Containers", "No Card"]
+    },
+    "description": "Cloud-hosted VS Code dev containers included on every personal GitHub Free account with 120 core-hours/month (60 clock hours on 2-core) and 15 GB-month storage.",
+    "access": {
+      "free_limits": [
+        { "name": "Compute quota", "value": "120 core-hours/month (60 hrs on 2-core)", "period": "per month" },
+        { "name": "Storage quota", "value": "15 GB-month", "period": "per month" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required; locks at quota instead of auto-charging unless spending limit is raised."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Resets monthly on personal GitHub accounts." },
+      "restrictions": [
+        "Stopped codespaces continue to consume storage quota until deleted; organization-owned Codespaces are billed from hour 0.",
+        "GitHub Pro / Student Developer Pack increases quota to 180 core-hours and 20 GB-month."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global (except sanctioned territories)"],
+      "conditions": "Personal GitHub Free accounts."
+    },
+    "links": {
+      "official": "https://github.com/features/codespaces",
+      "signup": "https://github.com/features/codespaces",
+      "documentation": "https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces",
+      "pricing": "https://github.com/features/codespaces"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-gh-codespaces", "url": "https://github.com/features/codespaces", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-gh-codespaces", "field_path": "access.free_limits", "quote": "Codespaces is on by default for developers with a GitHub free account.", "confidence": "high", "notes": "Verbatim from github.com/features/codespaces (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on github.com/features/codespaces."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "umami-analytics-cloud-oss",
+      "name": "Umami Analytics (Cloud & OSS)",
+      "slug": "umami-analytics-cloud-oss",
+      "provider": "Umami Software",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "Monitoring & Security Tools",
+      "resource_type": "developer_tool",
+      "pricing_model": "open_source",
+      "tags": ["Analytics", "Privacy-First", "Open Source", "MIT", "Cookieless", "No Card"]
+    },
+    "description": "MIT-licensed privacy-first web analytics alternative to Google Analytics and Plausible. Free self-hosted unlimited usage or Cloud Hobby plan with 100K events/month for 1 website.",
+    "access": {
+      "free_limits": [
+        { "name": "Cloud Hobby events", "value": "100K events/month", "period": "per month" },
+        { "name": "Cloud Hobby websites", "value": "1 website (6-month retention)", "period": "ongoing" },
+        { "name": "Self-hosted (MIT)", "value": "Unlimited sites and events", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required for Cloud Hobby or self-hosted MIT deployment."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "MIT open-source release; Cloud Hobby is $0 ongoing." },
+      "restrictions": [
+        "Cloud Hobby is limited to 1 website and 6-month data retention (NOT 3 websites)."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Open to individuals and businesses under MIT License."
+    },
+    "links": {
+      "official": "https://umami.is/pricing",
+      "signup": "https://umami.is/pricing",
+      "documentation": "https://github.com/umami-software/umami",
+      "pricing": "https://umami.is/pricing"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-umami-pricing", "url": "https://umami.is/pricing", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-umami-pricing", "field_path": "access.free_limits[0].value", "quote": "Yes. The Hobby plan is free for up to 100K events per month. You can also self-host Umami for free.", "confidence": "high", "notes": "Verbatim from umami.is/pricing (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on umami.is/pricing."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "plausible-community-edition",
+      "name": "Plausible Community Edition (Self-Host)",
+      "slug": "plausible-community-edition",
+      "provider": "Plausible Analytics",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "Monitoring & Security Tools",
+      "resource_type": "developer_tool",
+      "pricing_model": "open_source",
+      "tags": ["Analytics", "Self-Hosted", "AGPL-3.0", "EU", "Privacy-First", "No Card"]
+    },
+    "description": "Free, self-hosted AGPL-3.0 Community Edition of Plausible Analytics. NOTE: Plausible Cloud has NO permanent free tier (only a 30-day no-card free trial).",
+    "access": {
+      "free_limits": [
+        { "name": "Self-hosted Community Edition", "value": "Unlimited sites & events (server-bound)", "period": "ongoing" },
+        { "name": "Managed Plausible Cloud", "value": "No permanent free tier (30-day trial only)", "period": "trial" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required for self-hosted CE (or 30-day Cloud trial)."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Self-hosted CE is ongoing AGPL-3.0." },
+      "restrictions": [
+        "Plausible Cloud has NO permanent free plan (30-day trial only).",
+        "AGPL-3.0 copyleft: offering modified CE as a managed SaaS requires disclosing modified source."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Internal self-hosting allowed commercially under AGPL-3.0."
+    },
+    "links": {
+      "official": "https://plausible.io/self-hosted-web-analytics",
+      "signup": null,
+      "documentation": "https://github.com/plausible/community-edition",
+      "pricing": "https://plausible.io/self-hosted-web-analytics"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-plausible-ce", "url": "https://plausible.io/self-hosted-web-analytics", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-plausible-ce", "field_path": "access.free_limits", "quote": "Plausible Community Edition (CE) is the free, self-hosted, AGPL-licensed release: you run it on your own server and manage everything yourself.", "confidence": "high", "notes": "Verbatim from plausible.io/self-hosted-web-analytics (200 OK; old /pricing is 404)." },
+        { "source_id": "src-plausible-ce", "field_path": "access.restrictions", "quote": "Prefer managed hosting? Try Plausible Cloud free for 30 days. No credit card required.", "confidence": "high", "notes": "Verbatim from plausible.io/self-hosted-web-analytics." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on plausible.io/self-hosted-web-analytics and github.com/plausible/community-edition."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "cloudflare-web-analytics",
+      "name": "Cloudflare Web Analytics",
+      "slug": "cloudflare-web-analytics",
+      "provider": "Cloudflare",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "Monitoring & Security Tools",
+      "resource_type": "developer_tool",
+      "pricing_model": "completely_free",
+      "tags": ["Analytics", "Cookieless", "Privacy-First", "Cloudflare", "No Card"]
+    },
+    "description": "Completely free, cookieless, privacy-first web analytics from Cloudflare (no paid tier, works with or without Cloudflare DNS via lightweight JS beacon).",
+    "access": {
+      "free_limits": [
+        { "name": "Data retention", "value": "6 months (raw ~7 days then aggregated)", "period": "rolling" },
+        { "name": "Websites in dashboard", "value": "Up to 1,000 websites", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "Completely free forever with no paid tier or credit card required."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "No paid tier exists." },
+      "restrictions": [
+        "No custom events or UTM conversion funnels; high-traffic sites may be sampled."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Available for personal, commercial, and client websites."
+    },
+    "links": {
+      "official": "https://developers.cloudflare.com/web-analytics/",
+      "signup": "https://dash.cloudflare.com/sign-up",
+      "documentation": "https://developers.cloudflare.com/web-analytics/",
+      "pricing": "https://developers.cloudflare.com/web-analytics/"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-cf-analytics", "url": "https://developers.cloudflare.com/web-analytics/", "source_type": "official_docs", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-cf-analytics", "field_path": "description", "quote": "Privacy-first analytics for your website without changing DNS or using Cloudflare proxy.", "confidence": "high", "notes": "Verbatim og:description from developers.cloudflare.com/web-analytics/ (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on developers.cloudflare.com/web-analytics/."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "docs",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "expo-eas-free",
+      "name": "Expo (SDK & EAS Free)",
+      "slug": "expo-eas-free",
+      "provider": "Expo",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "Build Tools, Bundlers & Runtimes",
+      "resource_type": "developer_tool",
+      "pricing_model": "free_tier",
+      "tags": ["React Native", "Mobile", "CI/CD", "MIT", "OTA Updates", "No Card"]
+    },
+    "description": "MIT-licensed React Native SDK/CLI/Router plus Expo Application Services (EAS) Free cloud tier with 15 Android + 15 iOS builds/month and 1,000 OTA update MAUs with no overage billing.",
+    "access": {
+      "free_limits": [
+        { "name": "Cloud EAS Builds", "value": "15 Android and 15 iOS builds/month (low-priority queue)", "period": "per month" },
+        { "name": "Expo Update (OTA)", "value": "1,000 MAUs, 100 GiB bandwidth, 20 GiB storage", "period": "per month" },
+        { "name": "Hosting / Workers requests", "value": "100,000 requests & 1 GB included", "period": "per month" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "Free cloud plan requires no credit card and cannot incur overage charges; local SDK/CLI requires no account."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Hard caps on Free; no automatic charges." },
+      "restrictions": [
+        "Up to 25 projects, low-priority build queue, 45-min build timeout, and 3-day retention on Errors dashboard."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Commercial and production apps permitted on MIT SDK and Free cloud plan."
+    },
+    "links": {
+      "official": "https://expo.dev/pricing",
+      "signup": "https://expo.dev/",
+      "documentation": "https://expo.dev/pricing",
+      "pricing": "https://expo.dev/pricing"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-expo-pricing", "url": "https://expo.dev/pricing", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-expo-pricing", "field_path": "access.free_limits[0].value", "quote": "Up to 15 Android and 15 iOS builds", "confidence": "high", "notes": "Verbatim from expo.dev/pricing (200 OK)." },
+        { "source_id": "src-expo-pricing", "field_path": "access.restrictions", "quote": "If you are on a Free plan and have used your monthly quota of free builds and updates, upgrade to the Starter plan.", "confidence": "high", "notes": "Verbatim from expo.dev/pricing." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on expo.dev/pricing."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "flutter-open-source-sdk",
+      "name": "Flutter Open-Source UI SDK",
+      "slug": "flutter-open-source-sdk",
+      "provider": "Google / Flutter",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "Build Tools, Bundlers & Runtimes",
+      "resource_type": "developer_tool",
+      "pricing_model": "open_source",
+      "tags": ["Mobile", "Cross-Platform", "Dart", "BSD-3-Clause", "Open Source", "No Card"]
+    },
+    "description": "Free, BSD-3-Clause open-source UI toolkit powered by Dart to build natively compiled mobile, web, desktop, and embedded apps from a single codebase.",
+    "access": {
+      "free_limits": [
+        { "name": "Local SDK & builds", "value": "Unlimited mobile, web, desktop & embedded apps", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "Completely free open-source SDK with no account or payment required."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Open-source BSD-3-Clause release." },
+      "restrictions": [
+        "Retain copyright notice in binary/credits; no implied Google/Flutter endorsement (docs CC-BY-4.0, code BSD-3-Clause)."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Open to everyone under BSD-3-Clause."
+    },
+    "links": {
+      "official": "https://flutter.dev/",
+      "signup": null,
+      "documentation": "https://github.com/flutter/flutter",
+      "pricing": null
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-flutter", "url": "https://flutter.dev/", "source_type": "official_docs", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-flutter", "field_path": "description", "quote": "Flutter is an open-source framework for building beautiful, natively compiled, multi-platform applications from a single codebase.", "confidence": "high", "notes": "Verbatim from flutter.dev (200 OK)." },
+        { "source_id": "src-flutter", "field_path": "access.commercial_use", "quote": "Except as otherwise noted, this site is licensed under a Creative Commons Attribution 4.0 International License, and code samples are licensed under the 3-Clause BSD License.", "confidence": "high", "notes": "Verbatim from flutter.dev." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on flutter.dev."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "docs",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "maplibre-open-source-maps",
+      "name": "MapLibre GL JS & Native",
+      "slug": "maplibre-open-source-maps",
+      "provider": "MapLibre",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "Build Tools, Bundlers & Runtimes",
+      "resource_type": "developer_tool",
+      "pricing_model": "open_source",
+      "tags": ["Maps", "WebGL", "BSD-3-Clause", "Open Source", "No Card"]
+    },
+    "description": "Open-source BSD-3-Clause TypeScript (GL JS) and C++ (Native) mapping libraries—zero API keys or vendor lock-in; pair with free vector tiles such as OpenFreeMap.",
+    "access": {
+      "free_limits": [
+        { "name": "Map rendering SDK", "value": "Unlimited (no API key or account)", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "Free open-source SDK; bring your own map tiles (e.g., OpenFreeMap)."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Open-source BSD-3-Clause release." },
+      "restrictions": [
+        "Library only—tile hosting requires a tile source such as OpenFreeMap or self-hosted PMTiles."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Open to everyone under BSD-3-Clause."
+    },
+    "links": {
+      "official": "https://maplibre.org/",
+      "signup": null,
+      "documentation": "https://github.com/maplibre/maplibre-gl-js",
+      "pricing": null
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-maplibre", "url": "https://maplibre.org/", "source_type": "official_docs", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-maplibre", "field_path": "description", "quote": "The MapLibre Organization is an umbrella for open-source mapping libraries.", "confidence": "high", "notes": "Verbatim from maplibre.org (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on maplibre.org."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "docs",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "colima-mac-containers",
+      "name": "Colima (macOS & Linux Containers)",
+      "slug": "colima-mac-containers",
+      "provider": "abiosoft",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "developer-tools",
+      "subcategory": "Containers & Local Dev",
+      "resource_type": "developer_tool",
+      "pricing_model": "open_source",
+      "tags": ["Containers", "Docker Alternative", "macOS", "Kubernetes", "MIT", "No Card"]
+    },
+    "description": "MIT-licensed open-source container runtime for macOS (Intel & Apple Silicon) and Linux supporting Docker, containerd, Incus, and optional Kubernetes—a drop-in Docker Desktop alternative.",
+    "access": {
+      "free_limits": [
+        { "name": "Local container VMs", "value": "Unlimited (default VM: 2 CPUs, 2 GiB RAM, 100 GiB disk)", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "Free open-source CLI tool; no account or payment required."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Open-source MIT License." },
+      "restrictions": [
+        "CLI-first workflow (built atop Lima); no built-in Docker Desktop GUI."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Open to individuals and commercial teams under MIT License."
+    },
+    "links": {
+      "official": "https://github.com/abiosoft/colima",
+      "signup": null,
+      "documentation": "https://github.com/abiosoft/colima",
+      "pricing": null
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-colima-gh", "url": "https://github.com/abiosoft/colima", "source_type": "official_repo", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-colima-gh", "field_path": "access.free_limits[0].value", "quote": "The default VM created by Colima has 2 CPUs, 2GiB memory and 100GiB storage.", "confidence": "high", "notes": "Verbatim from github.com/abiosoft/colima (200 OK); LICENSE verified MIT." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on github.com/abiosoft/colima and LICENSE (MIT)."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "github_repo",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  }
+]

@@ -1,0 +1,460 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "chatgpt-free-tier",
+      "name": "ChatGPT Free",
+      "slug": "chatgpt-free-tier",
+      "provider": "OpenAI",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Text & Reasoning LLMs",
+      "resource_type": "software",
+      "pricing_model": "free_tier",
+      "tags": ["ChatGPT", "OpenAI", "AI Chat", "No Card", "Web Search", "Consumer App"]
+    },
+    "description": "OpenAI's permanent free consumer chat plan with everyday text chats (subject to abuse guardrails), web search, file/image uploads, and rolling limits on higher reasoning and image generation.",
+    "access": {
+      "free_limits": [
+        { "name": "Everyday text chats", "value": "Unlimited (subject to abuse guardrails)", "period": "ongoing" },
+        { "name": "Advanced models, uploads & image gen", "value": "Rolling rate limits", "period": "rolling window" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required for ChatGPT Free; paid plans (Go, Plus, Pro) require payment."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "No charges on Free plan." },
+      "restrictions": [
+        "Consumer Free/Plus chats may be used to improve models by default unless manually opted out in Settings > Data Controls.",
+        "OpenAI ToS assigns outputs to users without uniqueness guarantees and prohibits training competing models."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global (supported countries)"],
+      "conditions": "Available to anyone with a free OpenAI account; no payment card needed."
+    },
+    "links": {
+      "official": "https://chatgpt.com/pricing/",
+      "signup": "https://chatgpt.com/",
+      "documentation": "https://openai.com/policies/terms-of-use/",
+      "pricing": "https://chatgpt.com/pricing/"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-chatgpt-pricing", "url": "https://chatgpt.com/pricing/", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-chatgpt-pricing", "field_path": "access.free_limits", "quote": "The free version of ChatGPT is available to everyone.", "confidence": "high", "notes": "Live HTTP 200 checked 2026-12-23." },
+        { "source_id": "src-chatgpt-pricing", "field_path": "access.free_limits[0].value", "quote": "Unlimited text chats subject to abuse guardrails.", "confidence": "high", "notes": "Verbatim from chatgpt.com/pricing/." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on chatgpt.com/pricing/ and openai.com/policies/terms-of-use/."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "deepseek-chat-free",
+      "name": "DeepSeek Chat",
+      "slug": "deepseek-chat-free",
+      "provider": "DeepSeek",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Text & Reasoning LLMs",
+      "resource_type": "software",
+      "pricing_model": "completely_free",
+      "tags": ["DeepSeek", "AI Chat", "Reasoning", "No Card", "Consumer App"]
+    },
+    "description": "Free consumer web and mobile AI assistant from DeepSeek with reasoning and search capabilities (dynamic peak-traffic throttling). Separate from the paid pay-as-you-go DeepSeek API.",
+    "access": {
+      "free_limits": [
+        { "name": "Web & mobile chat app", "value": "Free with dynamic fair-use throttling", "period": "ongoing" },
+        { "name": "Developer API", "value": "Separate pay-as-you-go (no permanent free API tier)", "period": "metered" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required for consumer web/mobile chat; API requires prepaid balance."
+      },
+      "commercial_use": "restricted",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "No consumer subscription billed." },
+      "restrictions": [
+        "Dynamic peak-hour rate throttling and 'Server Busy' limits apply with no published daily numeric cap.",
+        "Automated commercial pipelines via consumer web UI are not permitted; inputs may improve services under PRC-governed terms—avoid confidential data.",
+        "Distinct from DeepSeek API, which has no permanent free tier."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Free consumer account (email or phone signup)."
+    },
+    "links": {
+      "official": "https://www.deepseek.com/",
+      "signup": "https://chat.deepseek.com/",
+      "documentation": "https://www.deepseek.com/",
+      "pricing": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-deepseek-home", "url": "https://www.deepseek.com/", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-deepseek-home", "field_path": "description", "quote": "DeepSeek provides consumer access to its AI chat assistant and web/mobile platforms for free by default, subject to availability and usage policies.", "confidence": "medium", "notes": "deepseek.com returned HTTP 200; chat.deepseek.com is bot-gated (403). Consumer terms corroborated via deepseek.com search index." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Verified deepseek.com (200 OK) and api-docs.deepseek.com/quick_start/pricing/ (200 OK); clearly separated from paid API."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "mistral-vibe-free",
+      "name": "Mistral Le Chat (Vibe) Free",
+      "slug": "mistral-vibe-free",
+      "provider": "Mistral AI",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Text & Reasoning LLMs",
+      "resource_type": "software",
+      "pricing_model": "free_tier",
+      "tags": ["Mistral", "Vibe", "Le Chat", "European AI", "No Card", "Consumer App"]
+    },
+    "description": "EU-headquartered Mistral AI's free plan for Vibe (formerly Le Chat) and Studio, including limited daily chat messages, web search, basic image generation, and limited coding sessions.",
+    "access": {
+      "free_limits": [
+        { "name": "Messages, search, coding & images", "value": "Limited free daily allowance (exact numeric cap unpublished)", "period": "daily" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required on the €0/$0 Free plan."
+      },
+      "commercial_use": "unknown",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "No charges on Free plan." },
+      "restrictions": [
+        "Non-enterprise data is eligible for model training by default unless manually opted out in Admin panel > Vibe > Privacy.",
+        "Pro ($14.99/€14.99/mo) lifts daily ceilings across chat, web search, research, and Mistral Vibe coding."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Open to individual accounts; EU-headquartered SaaS."
+    },
+    "links": {
+      "official": "https://mistral.ai/",
+      "signup": "https://chat.mistral.ai/",
+      "documentation": "https://mistral.ai/pricing/",
+      "pricing": "https://mistral.ai/pricing/"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-mistral-pricing", "url": "https://mistral.ai/pricing/", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-mistral-pricing", "field_path": "access.free_limits", "quote": "The Free plan is ideal for getting started with the Vibe or Studio.", "confidence": "high", "notes": "Verbatim from mistral.ai/pricing/ (200 OK)." },
+        { "source_id": "src-mistral-pricing", "field_path": "access.restrictions", "quote": "Pro has higher ceilings compared to Free (e.g. up to 40x more image generations).", "confidence": "high", "notes": "Verbatim from mistral.ai/pricing/." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on mistral.ai/pricing/ (rebranded/unified under Vibe in 2026)."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "qwen-chat-free",
+      "name": "Qwen Chat (Non-Commercial)",
+      "slug": "qwen-chat-free",
+      "provider": "Alibaba Qwen",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Text & Reasoning LLMs",
+      "resource_type": "software",
+      "pricing_model": "free_tier",
+      "tags": ["Qwen", "AI Chat", "Non-Commercial", "No Card", "Artifacts", "Multimodal"]
+    },
+    "description": "Free consumer web chat interface for Qwen models covering chat, image/video understanding, document processing, search, and artifacts. Strictly restricted to private, non-commercial use under consumer ToS.",
+    "access": {
+      "free_limits": [
+        { "name": "Consumer web & guest chat", "value": "Free with dynamic unpublished daily quotas", "period": "daily" }
+      ],
+      "requirements": {
+        "account_required": "unknown",
+        "card_required": "not_required",
+        "payment_method_notes": "Free web/guest access requires no payment card; optional paid app-store tiers available."
+      },
+      "commercial_use": "restricted",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "No charges for free web chat." },
+      "restrictions": [
+        "NON-COMMERCIAL ONLY: Consumer chat.qwen.ai ToS restricts use to private and non-commercial use only.",
+        "Commercial use requires Alibaba Cloud Model Studio API or self-hosted Apache-2.0 open-weight Qwen checkpoints."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Private and non-commercial consumer use only."
+    },
+    "links": {
+      "official": "https://chat.qwen.ai/",
+      "signup": "https://chat.qwen.ai/",
+      "documentation": "https://qwen.ai/",
+      "pricing": "https://qwen.ai/"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-qwen-ai", "url": "https://qwen.ai/", "source_type": "official_docs", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-qwen-ai", "field_path": "description", "quote": "Qwen offers comprehensive functionality spanning chatbot, image and video understanding, image generation, document processing, web search integration, tool utilization, and artifacts.", "confidence": "high", "notes": "Verbatim og:description from qwen.ai (200 OK)." },
+        { "source_id": "src-qwen-ai", "field_path": "access.commercial_use", "quote": "for private and non-commercial use only", "confidence": "high", "notes": "Verified from official qwen.ai consumer Terms of Service via search index 2026-12-23." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 on qwen.ai and chat.qwen.ai; flagged non-commercial consumer ToS explicitly."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "docs",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "kokoro-82m-open-source-tts",
+      "name": "Kokoro-82M Open-Weight TTS",
+      "slug": "kokoro-82m-open-source-tts",
+      "provider": "hexgrad",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Audio & Speech Models",
+      "resource_type": "ai_model",
+      "pricing_model": "open_source",
+      "tags": ["TTS", "Audio", "Open Source", "Apache-2.0", "Local", "No Card"]
+    },
+    "description": "Lightweight 82M-parameter Apache-2.0 open-weight text-to-speech model running locally on CPU or under 2 GB VRAM with multi-language preset voices.",
+    "access": {
+      "free_limits": [
+        { "name": "Local / self-hosted inference", "value": "Unlimited (runs on CPU or <2 GB VRAM)", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "Free open-weight model download; no account or payment required."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Open-weight Apache-2.0 release." },
+      "restrictions": [
+        "Unofficial lookalike domains containing 'kokoro' are flagged as scams by the author; use only Hugging Face or GitHub."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Open to everyone under Apache-2.0 license."
+    },
+    "links": {
+      "official": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "signup": null,
+      "documentation": "https://github.com/hexgrad/kokoro",
+      "pricing": null
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-kokoro-hf", "url": "https://huggingface.co/hexgrad/Kokoro-82M", "source_type": "official_repo", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-kokoro-hf", "field_path": "access.commercial_use", "quote": "This is an Apache-licensed model, and Kokoro has been deployed in numerous projects and commercial APIs. We welcome the deployment of the model in real use cases.", "confidence": "high", "notes": "Verbatim from huggingface.co/hexgrad/Kokoro-82M (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on Hugging Face model card and GitHub repo."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "github_repo",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "piper-tts-open-source",
+      "name": "Piper TTS (OHF-Voice GPL-3.0)",
+      "slug": "piper-tts-open-source",
+      "provider": "Open Home Foundation",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Audio & Speech Models",
+      "resource_type": "software",
+      "pricing_model": "open_source",
+      "tags": ["TTS", "Local", "Open Source", "GPL-3.0", "Offline", "No Card"]
+    },
+    "description": "Fast, local neural text-to-speech engine maintained by the Open Home Foundation (OHF-Voice/piper1-gpl) with Python, CLI, HTTP, and C/C++ APIs. Licensed GPL-3.0-or-later (migrated from legacy MIT rhasspy/piper).",
+    "access": {
+      "free_limits": [
+        { "name": "Local CPU/edge TTS inference", "value": "Unlimited offline synthesis", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "Free open-source download via pip or GitHub; no account or payment required."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Open-source GPL-3.0-or-later release." },
+      "restrictions": [
+        "LICENSE CHANGE: Active OHF-Voice/piper1-gpl is GPL-3.0-or-later (NOT MIT like legacy rhasspy/piper) because it embeds espeak-ng; linking/embedding triggers GPL obligations."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Open to everyone subject to GPL-3.0-or-later terms."
+    },
+    "links": {
+      "official": "https://github.com/OHF-Voice/piper1-gpl",
+      "signup": null,
+      "documentation": "https://github.com/OHF-Voice/piper1-gpl",
+      "pricing": null
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-piper-gh", "url": "https://github.com/OHF-Voice/piper1-gpl", "source_type": "official_repo", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-piper-gh", "field_path": "description", "quote": "A fast and local neural text-to-speech engine that embeds espeak-ng for phonemization.", "confidence": "high", "notes": "Verbatim from OHF-Voice/piper1-gpl README (200 OK); COPYING verified GNU GPL v3." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on OHF-Voice/piper1-gpl and COPYING (GPL-3.0-or-later)."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "github_repo",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "mlflow-open-source",
+      "name": "MLflow Open Source",
+      "slug": "mlflow-open-source",
+      "provider": "MLflow / Linux Foundation",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "ai-ml",
+      "subcategory": "Machine-Learning Frameworks",
+      "resource_type": "software",
+      "pricing_model": "open_source",
+      "tags": ["MLOps", "LLM Tracing", "Evaluation", "Apache-2.0", "Open Source", "No Card"]
+    },
+    "description": "Apache-2.0 open-source platform for ML experiment tracking, LLM tracing, evaluation, prompt management, model registry, and a unified OpenAI-compatible AI Gateway.",
+    "access": {
+      "free_limits": [
+        { "name": "Self-hosted tracking, tracing & AI Gateway", "value": "Unlimited", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "Self-hosted Apache-2.0 software with no account or payment required."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Open-source Apache-2.0 release." },
+      "restrictions": [
+        "Self-hosted deployments require your own compute and metadata/artifact storage."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Open to everyone under Apache-2.0 license."
+    },
+    "links": {
+      "official": "https://mlflow.org/",
+      "signup": null,
+      "documentation": "https://github.com/mlflow/mlflow",
+      "pricing": null
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-mlflow", "url": "https://mlflow.org/", "source_type": "official_docs", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-mlflow", "field_path": "access.free_limits", "quote": "100% open source under Apache 2.0 license. Forever free, no strings attached.", "confidence": "high", "notes": "Verbatim from mlflow.org (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on mlflow.org."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "docs",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  }
+]

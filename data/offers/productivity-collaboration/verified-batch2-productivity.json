@@ -1,0 +1,460 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "microsoft-365-web-free",
+      "name": "Microsoft 365 for the Web (Personal)",
+      "slug": "microsoft-365-web-free",
+      "provider": "Microsoft",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "productivity-collaboration",
+      "subcategory": "Desktop Launchers, Document Signing & Office Suites",
+      "resource_type": "software",
+      "pricing_model": "free_tier",
+      "tags": ["Office", "Word", "Excel", "PowerPoint", "OneDrive", "Non-Commercial", "No Card"]
+    },
+    "description": "Free browser and mobile versions of Word, Excel, PowerPoint, and OneNote with 5 GB OneDrive cloud storage and 15 GB Outlook.com mailbox. Restricted to personal consumer accounts (no offline desktop apps).",
+    "access": {
+      "free_limits": [
+        { "name": "Web & mobile Office apps", "value": "Word, Excel, PowerPoint & OneNote (browser/mobile only)", "period": "ongoing" },
+        { "name": "OneDrive cloud storage", "value": "5 GB free storage", "period": "ongoing" },
+        { "name": "Outlook.com mailbox", "value": "15 GB mailbox storage", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required with a free personal Microsoft account."
+      },
+      "commercial_use": "restricted",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "No charges on free personal account." },
+      "restrictions": [
+        "Consumer free web tier is for personal accounts only; commercial/business deployment requires paid Microsoft 365 Business or Enterprise.",
+        "No offline desktop Office applications or 1 TB OneDrive storage without a paid subscription."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Personal consumer Microsoft accounts only."
+    },
+    "links": {
+      "official": "https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web",
+      "signup": "https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web",
+      "documentation": "https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web",
+      "pricing": "https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-m365-web", "url": "https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-m365-web", "field_path": "access.free_limits", "quote": "Microsoft 365 for the web includes free web-based and mobile versions of Word, Excel, PowerPoint, and OneNote plus 5 GB of free OneDrive cloud storage.", "confidence": "medium", "notes": "Confirmed via official microsoft.com indexed search results on 2026-12-23 (direct curl returned HTTP 403 bot gate)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Confirmed via official microsoft.com search index (HTTP 403 bot gate on direct curl); marked non-commercial consumer tier."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "onlyoffice-docs-community",
+      "name": "ONLYOFFICE Docs Community Edition",
+      "slug": "onlyoffice-docs-community",
+      "provider": "ONLYOFFICE",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "productivity-collaboration",
+      "subcategory": "Desktop Launchers, Document Signing & Office Suites",
+      "resource_type": "software",
+      "pricing_model": "open_source",
+      "tags": ["Office Suite", "AGPL-3.0", "Self-Hosted", "DOCX", "Collaboration", "No Card"]
+    },
+    "description": "Self-hosted AGPL-3.0 collaborative document, spreadsheet, presentation, and PDF server (onlyoffice-documentserver) compatible with OOXML formats.",
+    "access": {
+      "free_limits": [
+        { "name": "Self-hosted Community Edition", "value": "Free open-source package (onlyoffice-documentserver)", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "Free self-hosted AGPL-3.0 download; no account or payment card required."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Open-source AGPL-3.0 release." },
+      "restrictions": [
+        "AGPL-3.0 Section 13: embedding or integrating into a commercial SaaS product triggers source disclosure unless a commercial Enterprise/Developer license is purchased.",
+        "Official download moved to onlyoffice.com/download (old /docs-community.aspx returns 404)."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Internal business use allowed free under AGPL-3.0."
+    },
+    "links": {
+      "official": "https://www.onlyoffice.com/download",
+      "signup": null,
+      "documentation": "https://github.com/ONLYOFFICE/DocumentServer",
+      "pricing": "https://www.onlyoffice.com/docs-enterprise"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-onlyoffice-gh", "url": "https://github.com/ONLYOFFICE/DocumentServer", "source_type": "official_repo", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-onlyoffice-gh", "field_path": "access.free_limits", "quote": "Community 🆓 ( onlyoffice-documentserver package): free and open source for non-critical use.", "confidence": "high", "notes": "Verbatim from github.com/ONLYOFFICE/DocumentServer (200 OK); LICENSE verified 200 OK." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on onlyoffice.com/download, onlyoffice.com/docs-enterprise, and ONLYOFFICE/DocumentServer."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "github_repo",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "cryptpad-encrypted-office",
+      "name": "CryptPad Encrypted Office Suite",
+      "slug": "cryptpad-encrypted-office",
+      "provider": "XWiki SAS / CryptPad",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "productivity-collaboration",
+      "subcategory": "Notes & Documents",
+      "resource_type": "software",
+      "pricing_model": "open_source",
+      "tags": ["Encrypted", "AGPL-3.0", "Office Suite", "Zero-Knowledge", "EU", "No Card"]
+    },
+    "description": "Zero-knowledge end-to-end encrypted collaborative office suite (AGPL-3.0). Flagship cryptpad.fr provides 1 GB free storage on registered accounts (plus guest access), or self-host unlimited.",
+    "access": {
+      "free_limits": [
+        { "name": "Flagship cryptpad.fr free account", "value": "1 GB encrypted cloud storage", "period": "ongoing" },
+        { "name": "Self-hosted (AGPL-3.0)", "value": "Unlimited (server-bound)", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "Guest access requires no account; registered 1 GB account requires no email or credit card."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Open-source AGPL-3.0 release." },
+      "restrictions": [
+        "Modified SaaS/network hosting requires disclosing modified source under AGPL-3.0."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Open to everyone; EU-developed privacy alternative."
+    },
+    "links": {
+      "official": "https://cryptpad.org/",
+      "signup": "https://cryptpad.org/",
+      "documentation": "https://cryptpad.org/",
+      "pricing": "https://cryptpad.org/"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-cryptpad", "url": "https://cryptpad.org/", "source_type": "official_docs", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-cryptpad", "field_path": "access.free_limits", "quote": "It's encrypted, private and open source. Offers generous free storage(1 GB).", "confidence": "high", "notes": "Verbatim from cryptpad.org (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on cryptpad.org."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "docs",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "listmonk-open-source-newsletter",
+      "name": "listmonk Newsletter Manager",
+      "slug": "listmonk-open-source-newsletter",
+      "provider": "listmonk / knadh",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "productivity-collaboration",
+      "subcategory": "Communication",
+      "resource_type": "software",
+      "pricing_model": "open_source",
+      "tags": ["Newsletter", "Email", "Self-Hosted", "AGPL-3.0", "PostgreSQL", "No Card"]
+    },
+    "description": "Self-hosted AGPL-3.0 single-binary newsletter, mailing list manager, and transactional email platform with drag-and-drop builder and PostgreSQL backend.",
+    "access": {
+      "free_limits": [
+        { "name": "Subscribers, lists & campaigns", "value": "Unlimited (self-hosted, infra/SMTP-bound)", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "Free AGPL-3.0 binary; bring your own VPS/Docker, PostgreSQL, and external SMTP relay."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Open-source AGPL-3.0 release." },
+      "restrictions": [
+        "Requires external SMTP relay (e.g., SES/Postmark/Brevo) and PostgreSQL; AGPL-3.0 applies to modified SaaS hosting."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Internal business use allowed free under AGPL-3.0."
+    },
+    "links": {
+      "official": "https://listmonk.app/",
+      "signup": null,
+      "documentation": "https://github.com/knadh/listmonk",
+      "pricing": null
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-listmonk", "url": "https://listmonk.app/", "source_type": "official_docs", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-listmonk", "field_path": "description", "quote": "listmonk - Free and open source self-hosted newsletter, mailing list manager, and transactional mails", "confidence": "high", "notes": "Verbatim from listmonk.app (200 OK); LICENSE verified AGPL-3.0." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on listmonk.app and knadh/listmonk LICENSE (AGPL-3.0)."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "docs",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "retool-free-internal-tools",
+      "name": "Retool Free Internal Tools",
+      "slug": "retool-free-internal-tools",
+      "provider": "Retool",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "productivity-collaboration",
+      "subcategory": "Spreadsheets, No-Code Databases & Forms",
+      "resource_type": "software",
+      "pricing_model": "free_tier",
+      "tags": ["Internal Tools", "Low-Code", "Workflows", "No Card"]
+    },
+    "description": "Low-code internal app and workflow builder with a free tier for up to 5 users, unlimited web/mobile apps, 500 workflow runs/month, 250 pooled AI credits/month, and 5 GB storage.",
+    "access": {
+      "free_limits": [
+        { "name": "Users", "value": "Up to 5 total users", "period": "ongoing" },
+        { "name": "Workflow runs", "value": "500 workflow runs/month", "period": "per month" },
+        { "name": "AI credits", "value": "250 pooled credits/month (no rollover)", "period": "per month" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required on the Retool Free plan."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Credits reset monthly without rollover." },
+      "restrictions": [
+        "Production environment only (no staging), no external portals, no audit logs, no granular RBAC, and no BYOK AI."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Internal startup and commercial use permitted within 5-user cap."
+    },
+    "links": {
+      "official": "https://retool.com/pricing",
+      "signup": "https://retool.com/",
+      "documentation": "https://retool.com/pricing",
+      "pricing": "https://retool.com/pricing"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-retool-pricing", "url": "https://retool.com/pricing", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-retool-pricing", "field_path": "access.free_limits[2].value", "quote": "250 credits shared across your account for app building and AI Actions. Renews monthly, doesn't roll over. Upgrade to Team for additional packs.", "confidence": "high", "notes": "Verbatim from retool.com/pricing (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on retool.com/pricing."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "appsmith-open-source-internal-tools",
+      "name": "Appsmith (Cloud Free & OSS)",
+      "slug": "appsmith-open-source-internal-tools",
+      "provider": "Appsmith",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "productivity-collaboration",
+      "subcategory": "Spreadsheets, No-Code Databases & Forms",
+      "resource_type": "software",
+      "pricing_model": "open_source",
+      "tags": ["Internal Tools", "Low-Code", "Apache-2.0", "Open Source", "Self-Hosted", "No Card"]
+    },
+    "description": "Apache-2.0 open-source low-code internal tool builder. Self-hosted Community Edition is unlimited and free; Cloud Free covers up to 5 users, 5 workspaces, and 3 Git repos with no card required.",
+    "access": {
+      "free_limits": [
+        { "name": "Self-hosted Community Edition", "value": "Unlimited users & apps (Apache-2.0)", "period": "ongoing" },
+        { "name": "Cloud Free tier", "value": "Up to 5 users, 5 workspaces, 3 Git repos", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required for self-hosted CE, Cloud Free, or the optional 15-day Business trial."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Reverts to Free tier after optional 15-day Business trial." },
+      "restrictions": [
+        "New signups start with a 15-day Business trial before continuing on Free."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Permissive Apache-2.0 commercial and internal use allowed."
+    },
+    "links": {
+      "official": "https://www.appsmith.com/pricing",
+      "signup": "https://www.appsmith.com/pricing",
+      "documentation": "https://github.com/appsmithorg/appsmith",
+      "pricing": "https://www.appsmith.com/pricing"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-appsmith-pricing", "url": "https://www.appsmith.com/pricing", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-appsmith-pricing", "field_path": "access.free_limits", "quote": "At the end of your 15-day trial, you can choose to activate your Business account, or continue using the Appsmith Free tier.", "confidence": "high", "notes": "Verbatim from appsmith.com/pricing (200 OK)." },
+        { "source_id": "src-appsmith-pricing", "field_path": "access.requirements.card_required", "quote": "All new signups receive a 15-day free trial of Appsmith Business, and there is no credit card required to start.", "confidence": "high", "notes": "Verbatim from appsmith.com/pricing." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on www.appsmith.com/pricing."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "tooljet-open-source-internal-tools",
+      "name": "ToolJet (Cloud Free & CE OSS)",
+      "slug": "tooljet-open-source-internal-tools",
+      "provider": "ToolJet",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "productivity-collaboration",
+      "subcategory": "Spreadsheets, No-Code Databases & Forms",
+      "resource_type": "software",
+      "pricing_model": "open_source",
+      "tags": ["Internal Tools", "Low-Code", "AGPL-3.0", "Self-Hosted", "Open Source", "No Card"]
+    },
+    "description": "AGPL-3.0 open-source low-code internal tool builder available as a Free Cloud plan and self-hosted Community Edition (2 builders, 50 end users, limited AI credits).",
+    "access": {
+      "free_limits": [
+        { "name": "Free plan (Cloud & CE)", "value": "2 builders, 50 end users & limited AI credits", "period": "ongoing" }
+      ],
+      "requirements": {
+        "account_required": "not_required",
+        "card_required": "not_required",
+        "payment_method_notes": "No credit card required to start on ToolJet Free or self-hosted Community Edition."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "Ongoing free Community Edition and Cloud Free tier." },
+      "restrictions": [
+        "AGPL-3.0 copyleft: offering modified ToolJet as a managed SaaS requires disclosing modified source code.",
+        "Air-gapped offline licensing requires Self-hosted Enterprise add-on."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Internal business use allowed free under AGPL-3.0."
+    },
+    "links": {
+      "official": "https://tooljet.com/pricing",
+      "signup": "https://tooljet.com/pricing",
+      "documentation": "https://github.com/ToolJet/ToolJet",
+      "pricing": "https://tooljet.com/pricing"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-tooljet-pricing", "url": "https://tooljet.com/pricing", "source_type": "official_pricing", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-tooljet-pricing", "field_path": "access.free_limits", "quote": "Yes. ToolJet can run on your own infrastructure, starting with the free Community Edition.", "confidence": "high", "notes": "Verbatim from tooljet.com/pricing (200 OK)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified on tooljet.com/pricing."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "pricing_doc",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  }
+]

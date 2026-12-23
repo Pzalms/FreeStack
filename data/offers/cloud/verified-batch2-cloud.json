@@ -1,0 +1,69 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "identity": {
+      "id": "cloudflare-email-routing",
+      "name": "Cloudflare Email Routing",
+      "slug": "cloudflare-email-routing",
+      "provider": "Cloudflare",
+      "logo_url": null
+    },
+    "classification": {
+      "category": "cloud-hosting",
+      "subcategory": "CDN, DNS, Edge & Tunnels",
+      "resource_type": "cloud_service",
+      "pricing_model": "free_tier",
+      "tags": ["Email Routing", "Custom Domain", "Cloudflare", "Workers", "No Card"]
+    },
+    "description": "Free custom-domain inbound email forwarding and Email Worker processing included on Cloudflare DNS. Outbound Email Sending to arbitrary recipients requires Workers Paid ($5/mo base).",
+    "access": {
+      "free_limits": [
+        { "name": "Routing rules per domain", "value": "200 rules", "period": "ongoing" },
+        { "name": "Verified destination addresses", "value": "200 per account", "period": "ongoing" },
+        { "name": "Max inbound message size", "value": "25 MiB", "period": "per message" }
+      ],
+      "requirements": {
+        "account_required": "required",
+        "card_required": "not_required",
+        "payment_method_notes": "Inbound Email Routing and sends to verified destinations are free on Workers Free with no credit card."
+      },
+      "commercial_use": "allowed",
+      "validity": { "type": "ongoing", "duration": null, "auto_renewal": "No charges for inbound Email Routing on Free plan." },
+      "restrictions": [
+        "No mailbox storage (forwarding and Email Worker processing only); requires Cloudflare DNS.",
+        "General outbound sending to non-verified recipients requires Workers Paid ($5/mo base)."
+      ]
+    },
+    "eligibility": {
+      "student_access": "eligible",
+      "regions": ["Global"],
+      "conditions": "Available for personal and commercial domains using Cloudflare DNS."
+    },
+    "links": {
+      "official": "https://developers.cloudflare.com/email-service/",
+      "signup": "https://dash.cloudflare.com/sign-up",
+      "documentation": "https://developers.cloudflare.com/email-service/",
+      "pricing": "https://developers.cloudflare.com/email-service/"
+    },
+    "evidence": {
+      "sources": [
+        { "id": "src-cf-email", "url": "https://developers.cloudflare.com/email-service/", "source_type": "official_docs", "checked_at": "2026-12-23" }
+      ],
+      "claims": [
+        { "source_id": "src-cf-email", "field_path": "access.free_limits", "quote": "On the Workers Free plan, Email Sending sends only to verified destination addresses in your account. Sending to any other recipient requires the Workers Paid plan. Sends to verified destination addresses are free on both plans, even when only Email Routing is configured.", "confidence": "high", "notes": "Verbatim from developers.cloudflare.com/email-service/ (200 OK; /email-routing/ redirects here)." }
+      ]
+    },
+    "verification": {
+      "status": "verified",
+      "last_verified_at": "2026-12-23",
+      "notes": "Live HTTP 200 verified at canonical developers.cloudflare.com/email-service/ path."
+    },
+    "metadata": {
+      "created_at": "2026-12-23",
+      "updated_at": "2026-12-23",
+      "evidence_type": "docs",
+      "featured": false,
+      "contributor": "freestack-core"
+    }
+  }
+]

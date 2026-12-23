@@ -47,8 +47,17 @@ test('buildStackCopyMarkdown includes attribution footer and layer list', () => 
   assert.ok(md.includes('# Test Stack'));
   assert.ok(md.includes('Supabase'));
   assert.ok(md.includes('Resend'));
+  assert.ok(md.includes('![Supabase — FreeStack status]'));
+  assert.ok(!md.includes('?"'));
   assert.ok(md.includes('Source: [The FreeStack]'));
   assert.ok(md.includes('Built with 2 verified free layers'));
+});
+
+test('buildStackCopyMarkdown filters layers when selectedSlugs is provided', () => {
+  const md = buildStackCopyMarkdown(stack, offers, new Set(['supabase-free-plan']));
+  assert.ok(md.includes('Supabase'));
+  assert.ok(!md.includes('Resend'));
+  assert.ok(md.includes('Built with 1 verified free layers'));
 });
 
 test('buildStackHowToJsonLd yields one HowToStep per layer', () => {

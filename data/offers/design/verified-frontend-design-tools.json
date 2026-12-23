@@ -3455,13 +3455,18 @@
         "templates"
       ]
     },
-    "description": "Browser-based visual design suite offering drag-and-drop social graphics, presentations, whiteboards, SVG/PNG exports, and 5 GB of cloud storage on the Free tier.",
+    "description": "Browser-based visual design suite offering drag-and-drop social graphics, presentations, whiteboards, 1.6M+ free templates, 4.7M+ free media assets, 1 basic Brand Kit (3 colors), and 5 GB of cloud storage on the Free tier.",
     "access": {
       "free_limits": [
         {
           "name": "Canva Free Forever Plan",
-          "value": "250,000+ free templates, 1M+ graphics/photos & 5 GB cloud storage",
+          "value": "1.6M+ free templates, 4.7M+ free photos/videos/graphics/audio & 5 GB cloud storage",
           "period": "ongoing"
+        },
+        {
+          "name": "Brand Kit & AI allowance",
+          "value": "1 basic Brand Kit (3 colors) and basic monthly AI allowance",
+          "period": "monthly"
         }
       ],
       "requirements": {
@@ -3469,13 +3474,15 @@
         "card_required": "not_required",
         "payment_method_notes": "No credit card required."
       },
+      "commercial_use": "allowed",
       "validity": {
         "type": "ongoing",
         "duration": null,
         "auto_renewal": "Ongoing free access tier."
       },
       "restrictions": [
-        "Subject to provider fair-use and free tier workspace limits."
+        "Free stock elements allowed commercially inside finished Canva designs; no unaltered standalone stock redistribution or trademarking standard elements.",
+        "Background Remover, Magic Resize, SVG/transparent exports, and 100 GB storage require Pro."
       ]
     },
     "eligibility": {
@@ -3483,21 +3490,21 @@
       "regions": [
         "Global"
       ],
-      "conditions": "Available globally to frontend engineers, UI/UX designers, and students."
+      "conditions": "Available globally to frontend engineers, UI/UX designers, and students (Canva for Education is non-commercial)."
     },
     "links": {
       "official": "https://www.canva.com",
       "signup": null,
-      "documentation": "https://www.canva.com/pricing/",
-      "pricing": null
+      "documentation": "https://www.canva.com/policies/content-license-agreement/",
+      "pricing": "https://www.canva.com/pricing/"
     },
     "evidence": {
       "sources": [
         {
           "id": "src-canva-free-graphic-design",
           "url": "https://www.canva.com/pricing/",
-          "source_type": "pricing_page",
-          "checked_at": "2026-11-15"
+          "source_type": "official_pricing",
+          "checked_at": "2026-12-23"
         }
       ],
       "claims": [
@@ -3506,18 +3513,20 @@
           "field_path": "access.free_limits[0].value",
           "quote": "Canva Free is available for anyone to design anything, on their own or with others, with zero cost.",
           "confidence": "high",
-          "notes": "Live-verified via HTTPS check on 2026-11-15."
+          "notes": "Updated 2026-12-23 from official canva.com indexed search results (1.6M+ free templates, 4.7M+ free media, 5 GB cloud storage); direct curl returned HTTP 403 bot gate."
         }
       ]
     },
     "verification": {
       "status": "verified",
-      "last_verified_at": "2026-12-10",
-      "notes": "Verified live HTTP 200 endpoint and official documentation."
+      "last_verified_at": "2026-12-23",
+      "notes": "Updated 2026-12-23: refreshed stale 250K/1M counts to 1.6M+ templates / 4.7M+ media / 5 GB; moved /pricing/ URL from documentation to pricing."
     },
     "metadata": {
       "created_at": "2026-11-15",
-      "updated_at": "2026-12-10",
+      "updated_at": "2026-12-23",
+      "last_changed": "2026-12-23",
+      "evidence_type": "pricing_doc",
       "featured": false,
       "contributor": "freestack-design-verifier"
     }

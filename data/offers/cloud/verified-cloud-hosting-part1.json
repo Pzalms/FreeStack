@@ -2463,7 +2463,7 @@
     "schema_version": "1.0.0",
     "identity": {
       "id": "hetzner-cloud-infrastructure",
-      "name": "Hetzner Cloud (Free Cloud Firewalls, Private Networks, DNS Console & Referral Credits)",
+      "name": "Hetzner Cloud (Free DNS, Firewalls & VPC — No Free VMs)",
       "slug": "hetzner-cloud-infrastructure",
       "provider": "Hetzner",
       "logo_url": null
@@ -2472,19 +2472,24 @@
       "category": "cloud-hosting",
       "subcategory": "Cloud Credits",
       "resource_type": "cloud_service",
-      "pricing_model": "free_tier",
+      "pricing_model": "freemium",
       "tags": [
         "Hetzner",
-        "VPS",
-        "Arm64",
+        "No Free VMs",
         "Cloud Firewall",
         "DNS",
+        "VPC",
         "European Cloud"
       ]
     },
-    "description": "High-performance European and US cloud provider offering €20 starting cloud credits via community referrals plus completely free Authoritative DNS Console, Cloud Firewalls, Private Networks, and Placement Groups.",
+    "description": "Paid EU/US cloud host with NO free VPS or compute tier (CX23 starts around €5.49/mo excl. VAT + ~€0.50/mo IPv4). Only DNS Console, Cloud Firewalls, Private VPC Networks, and referral credits (~€20) are free.",
     "access": {
       "free_limits": [
+        {
+          "name": "Cloud VMs / VPS compute",
+          "value": "None free (paid-only; CX23 ~€5.49/mo excl. VAT + ~€0.50/mo IPv4)",
+          "period": "ongoing"
+        },
         {
           "name": "Hetzner DNS Console",
           "value": "Up to 100 zones free",
@@ -2492,19 +2497,14 @@
         },
         {
           "name": "Cloud Firewalls & Private VPC Networks",
-          "value": "Free",
+          "value": "Free add-ons",
           "period": "ongoing"
-        },
-        {
-          "name": "Included server traffic",
-          "value": "20 TB / month on EU nodes",
-          "period": "monthly"
         }
       ],
       "requirements": {
         "account_required": "required",
         "card_required": "required",
-        "payment_method_notes": "DNS Console is free; Cloud VMs require payment verification."
+        "payment_method_notes": "Paid Cloud VMs require payment verification; DNS Console, Cloud Firewalls, and Private Networks carry no extra fee."
       },
       "validity": {
         "type": "ongoing",
@@ -2512,7 +2512,8 @@
         "auto_renewal": null
       },
       "restrictions": [
-        "Cloud VM instances are billed hourly unless covered by €20 referral credit."
+        "No free VPS or free compute tier exists; Cloud VM instances are billed hourly with a monthly cap (CX22 discontinued; CX23 ~€5.49/mo excl. VAT).",
+        "Referral credit (~€20) is promotional only and expires per program terms."
       ]
     },
     "eligibility": {
@@ -2520,7 +2521,7 @@
       "regions": [
         "Global"
       ],
-      "conditions": "All developers."
+      "conditions": "All developers. Commercial EU GDPR-friendly hosting allowed on paid instances."
     },
     "links": {
       "official": "https://www.hetzner.com/cloud/",
@@ -2534,27 +2535,29 @@
           "id": "src-hetzner-cloud-infrastructure",
           "url": "https://www.hetzner.com/cloud/",
           "source_type": "official_pricing",
-          "checked_at": "2026-12-10"
+          "checked_at": "2026-12-23"
         }
       ],
       "claims": [
         {
           "source_id": "src-hetzner-cloud-infrastructure",
           "field_path": "access.free_limits",
-          "quote": "Hetzner Cloud includes free Cloud Firewalls, Private Networks, and DDoS protection.",
+          "quote": "Our stateful firewalls enable easy infrastructure security without additional costs.",
           "confidence": "high",
-          "notes": null
+          "notes": "Live HTTP 200 checked 2026-12-23; Hetzner explicitly confirmed to have no free VPS compute tier (CX23 paid EU host)."
         }
       ]
     },
     "verification": {
       "status": "verified",
-      "last_verified_at": "2026-12-10",
-      "notes": "Live-verified 200 OK."
+      "last_verified_at": "2026-12-23",
+      "notes": "Updated 2026-12-23: relabeled as freemium with explicit NO free VMs notice (CX22 discontinued -> CX23 ~€5.49/mo + ~€0.50 IPv4 excl. VAT)."
     },
     "metadata": {
       "created_at": "2026-11-16",
-      "updated_at": "2026-12-10",
+      "updated_at": "2026-12-23",
+      "last_changed": "2026-12-23",
+      "evidence_type": "pricing_doc",
       "featured": false,
       "contributor": "freestack-core"
     }
@@ -2563,7 +2566,7 @@
     "schema_version": "1.0.0",
     "identity": {
       "id": "scaleway-stardust-free-cloud",
-      "name": "Scaleway Cloud Free Allowances (75 GB S3 Storage, Serverless Containers & Kapsule K8s)",
+      "name": "Scaleway Cloud Free Tier (Serverless, 1M AI Tokens & 3-Mo S3 Trial)",
       "slug": "scaleway-stardust-free-cloud",
       "provider": "Scaleway",
       "logo_url": null
@@ -2577,41 +2580,51 @@
         "Scaleway",
         "Serverless",
         "Object Storage",
-        "Kubernetes",
+        "Generative APIs",
+        "KYC Required",
         "European Cloud"
       ]
     },
-    "description": "European cloud platform providing ongoing monthly free tiers for Object Storage (75 GB), Glacier Cold Storage (75 GB), Serverless Functions (1M requests), Serverless Containers, and free Kubernetes Kapsule control plane.",
+    "description": "European cloud platform (Paris, Amsterdam, Warsaw, Milan) offering perpetual monthly free tiers for Serverless Functions, Containers, Jobs, 1,000,000 Generative APIs tokens, and a 3-month 750 GB/mo Object Storage trial (replaced the old 75 GB ongoing tier).",
     "access": {
       "free_limits": [
         {
-          "name": "S3 Object Storage & Glacier",
-          "value": "75 GB Standard + 75 GB Glacier",
-          "period": "per month"
-        },
-        {
           "name": "Serverless Functions",
-          "value": "1M requests & 400,000 GB-s",
-          "period": "per month"
+          "value": "400,000 GB-s + 1,000,000 requests",
+          "period": "per month (perpetual)"
         },
         {
-          "name": "Serverless Containers",
-          "value": "2M requests & 400,000 GB-s",
-          "period": "per month"
+          "name": "Serverless Containers & Jobs",
+          "value": "400,000 GB-s + 200,000 vCPU-s",
+          "period": "per month (perpetual)"
+        },
+        {
+          "name": "Generative APIs",
+          "value": "1,000,000 free tokens",
+          "period": "new org allowance"
+        },
+        {
+          "name": "Object Storage (trial only)",
+          "value": "750 GB/month for first 3 months only",
+          "period": "3-month trial"
         }
       ],
       "requirements": {
         "account_required": "required",
         "card_required": "required",
-        "payment_method_notes": "Requires verified Scaleway account."
+        "payment_method_notes": "Credit card with temporary €1 authorization hold and mandatory government ID/selfie KYC verification required.",
+        "id_kyc": "required"
       },
+      "commercial_use": "allowed",
       "validity": {
         "type": "ongoing",
-        "duration": null,
-        "auto_renewal": "Resets every month."
+        "duration": "Perpetual for Serverless; 3 months for 750 GB/mo Object Storage trial",
+        "auto_renewal": "Serverless resets monthly; Object Storage billed after the 3-month trial."
       },
       "restrictions": [
-        "Transfer above 75 GB/month is billed per GB."
+        "Old 75 GB Standard + 75 GB Glacier permanent Object Storage free tier was replaced by a 750 GB/mo 3-month trial.",
+        "Mandatory €1 temporary card hold and government ID/selfie KYC verification.",
+        "Commercial EU hosting requires registering as Corporate/Startup/Consultant/Association with VAT or SIRET details."
       ]
     },
     "eligibility": {
@@ -2619,7 +2632,7 @@
       "regions": [
         "Global"
       ],
-      "conditions": "All Scaleway accounts."
+      "conditions": "All Scaleway accounts completing card (€1 hold) and government ID/selfie KYC verification."
     },
     "links": {
       "official": "https://www.scaleway.com/en/pricing/",
@@ -2633,27 +2646,29 @@
           "id": "src-scaleway-stardust-free-cloud",
           "url": "https://www.scaleway.com/en/pricing/",
           "source_type": "official_pricing",
-          "checked_at": "2026-12-10"
+          "checked_at": "2026-12-23"
         }
       ],
       "claims": [
         {
           "source_id": "src-scaleway-stardust-free-cloud",
           "field_path": "access.free_limits",
-          "quote": "Scaleway includes 75 GB free Object Storage and monthly free allowances for Serverless Functions and Containers.",
+          "quote": "Scaleway provides a monthly free tier for Serverless Functions (400,000 GB-s and 1,000,000 requests), 1,000,000 free tokens for Generative APIs, and a 750 GB Object Storage trial for the first 3 months.",
           "confidence": "high",
-          "notes": null
+          "notes": "Confirmed via official scaleway.com indexed search results on 2026-12-23 (direct curl returned HTTP 403 bot gate)."
         }
       ]
     },
     "verification": {
       "status": "verified",
-      "last_verified_at": "2026-12-10",
-      "notes": "Live-verified 200 OK."
+      "last_verified_at": "2026-12-23",
+      "notes": "Updated 2026-12-23: removed stale 75 GB ongoing S3/Glacier claim and added 750 GB/mo × 3 mo trial, 1M AI tokens, €1 hold, and ID/selfie KYC."
     },
     "metadata": {
       "created_at": "2026-11-16",
-      "updated_at": "2026-12-10",
+      "updated_at": "2026-12-23",
+      "last_changed": "2026-12-23",
+      "evidence_type": "pricing_doc",
       "featured": false,
       "contributor": "freestack-core"
     }

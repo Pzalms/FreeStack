@@ -9,6 +9,7 @@ import {
   Clock,
   GraduationCap,
   HelpCircle,
+  Scale,
   Share2,
 } from 'lucide-react';
 import type { Offer } from '../../types/resource';
@@ -290,19 +291,36 @@ export const ResourceCard = memo(function ResourceCard({
         </dl>
       </div>
 
-      {/* Bottom Inspect + Save & Share Actions */}
-      <div className="flex items-center justify-between gap-1.5 min-w-0 w-full">
+      {/* Bottom Inspect + Compare, Save & Share Actions */}
+      <div className="flex items-center justify-between gap-1 sm:gap-1.5 min-w-0 w-full">
           <a
             href={`/offer/${offer.identity.slug}`}
             onClick={handleOpen}
-            className="flex-1 min-w-0 inline-flex items-center justify-center gap-1 bg-midnight-mouth text-daylight font-[var(--font-wallop)] font-semibold text-[11.5px] sm:text-[12.5px] leading-none rounded-full px-2.5 sm:px-3 py-1.5 sm:py-2 min-h-[44px] sm:min-h-[38px] whitespace-nowrap spring-pill"
+            className="flex-1 min-w-0 inline-flex items-center justify-center gap-1 bg-midnight-mouth text-daylight font-[var(--font-wallop)] font-semibold text-[11.5px] sm:text-[12.5px] leading-none rounded-full px-2 sm:px-2.5 xl:px-3 py-1.5 sm:py-2 min-h-[44px] sm:min-h-[38px] whitespace-nowrap spring-pill"
           >
             <span>Inspect</span>
-            <span className="hidden sm:inline lg:hidden 2xl:inline">offer</span>
+            <span className="hidden md:inline lg:hidden 2xl:inline">offer</span>
             <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
           </a>
 
-          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 xl:gap-1.5 shrink-0">
+            <a
+              href={`/compare?a=${encodeURIComponent(offer.identity.slug)}`}
+              data-testid={`compare-btn-${offer.identity.slug}`}
+              aria-label={`Compare ${offer.identity.name} with others`}
+              title="Compare"
+              onMouseEnter={() => prefetchRouteChunk('compare')}
+              onFocus={() => prefetchRouteChunk('compare')}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onNavigate(`/compare?a=${encodeURIComponent(offer.identity.slug)}`);
+              }}
+              className="inline-flex items-center justify-center rounded-full w-[44px] h-[44px] sm:w-[38px] sm:h-[38px] shrink-0 bg-paper text-midnight-mouth border border-midnight-mouth/10 hover:bg-bubblegum-pink hover:text-[#101014] filter-pill"
+            >
+              <Scale className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </a>
+
             <button
               type="button"
               data-testid={`save-btn-${offer.identity.slug}`}
@@ -314,7 +332,7 @@ export const ResourceCard = memo(function ResourceCard({
                 e.stopPropagation();
                 toggleSave(offer.identity.slug);
               }}
-              className={`inline-flex items-center justify-center gap-1 font-[var(--font-wallop)] font-semibold text-[11px] sm:text-[11.5px] leading-none rounded-full px-2 sm:px-2.5 py-1 sm:py-1.5 min-h-[44px] sm:min-h-[38px] whitespace-nowrap filter-pill cursor-pointer border ${
+              className={`inline-flex items-center justify-center gap-1 font-[var(--font-wallop)] font-semibold text-[11px] sm:text-[11.5px] leading-none rounded-full px-2 xl:px-2.5 py-1 sm:py-1.5 min-h-[44px] sm:min-h-[38px] whitespace-nowrap filter-pill cursor-pointer border ${
                 saved
                   ? 'bg-sunshine-yellow text-[#101014] border-midnight-mouth/15'
                   : 'bg-paper text-midnight-mouth border-midnight-mouth/10 hover:bg-sunshine-yellow hover:text-[#101014]'
@@ -333,7 +351,7 @@ export const ResourceCard = memo(function ResourceCard({
               aria-label={`Share ${offer.identity.name}`}
               title="Share tool link"
               onClick={handleShare}
-              className={`inline-flex items-center justify-center gap-1 font-[var(--font-wallop)] font-semibold text-[11px] sm:text-[11.5px] leading-none rounded-full px-2 sm:px-2.5 py-1 sm:py-1.5 min-h-[44px] sm:min-h-[38px] whitespace-nowrap filter-pill cursor-pointer border ${
+              className={`inline-flex items-center justify-center gap-1 font-[var(--font-wallop)] font-semibold text-[11px] sm:text-[11.5px] leading-none rounded-full px-2 xl:px-2.5 py-1 sm:py-1.5 min-h-[44px] sm:min-h-[38px] whitespace-nowrap filter-pill cursor-pointer border ${
                 sharedFeedback
                   ? 'bg-grass-green text-[#101014] border-midnight-mouth/15'
                   : 'bg-paper text-midnight-mouth border-midnight-mouth/10 hover:bg-sky-blue hover:text-[#101014]'

@@ -10,6 +10,7 @@ import {
   GraduationCap,
   HelpCircle,
   ExternalLink,
+  Scale,
   Share2,
   ShieldCheck,
   FileText,
@@ -41,6 +42,11 @@ import { shareOrCopyOffer, useSavedOffers } from '../lib/saved/savedOffers';
 import { getBackNavigationMeta } from '../lib/router/navigationHistory';
 import { prefetchRouteWithData } from '../lib/router/routePrefetch';
 import { buildOfferFaqItems, getMatchingCollectionsForOffer } from '../lib/seo/collections';
+import {
+  ALTERNATIVE_HUBS,
+  COMPARISON_HUBS,
+  STACK_BLUEPRINTS,
+} from '../lib/seo/seoHubs';
 import { safeExternalUrl } from '../lib/utils/safeExternalUrl';
 import { getCategoryBgClass } from '../components/illustrations/TocaStickers';
 import { OfferLogo } from '../components/offers/OfferLogo';
@@ -302,6 +308,20 @@ export function OfferDetailPage({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+            <a
+              href={`/compare?a=${encodeURIComponent(offer.identity.slug)}`}
+              data-testid="detail-compare-btn"
+              onMouseEnter={() => prefetchRouteWithData('/compare')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(`/compare?a=${encodeURIComponent(offer.identity.slug)}`);
+              }}
+              className="font-[var(--font-wallop)] font-semibold text-[11.5px] sm:text-[13px] rounded-full px-3 sm:px-4 py-1.5 sm:py-2 min-h-[32px] sm:min-h-[36px] inline-flex items-center justify-center gap-1 sm:gap-1.5 spring-pill bg-paper text-midnight-mouth hover:bg-bubblegum-pink"
+            >
+              <Scale className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
+              <span>Compare</span>
+            </a>
+
             <button
               type="button"
               data-testid="detail-save-btn"
@@ -780,6 +800,93 @@ export function OfferDetailPage({
                           className="bg-paper text-midnight-mouth hover:bg-sunshine-yellow font-[var(--font-wallop)] font-semibold text-[11.5px] sm:text-[12.5px] rounded-full px-3 py-1.5 min-h-[30px] inline-flex items-center border border-midnight-mouth/10 transition-colors"
                         >
                           {col.name}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })()}
+
+            {(() => {
+              const offerSlug = offer.identity.slug;
+              const altHubs = ALTERNATIVE_HUBS.filter((h) => h.offerSlugs.includes(offerSlug));
+              const cmpHubs = COMPARISON_HUBS.filter(
+                (h) => h.leftSlug === offerSlug || h.rightSlug === offerSlug
+              );
+              const stackHubs = STACK_BLUEPRINTS.filter((s) =>
+                s.layers.some((l) => l.slug === offerSlug)
+              );
+              if (altHubs.length === 0 && cmpHubs.length === 0 && stackHubs.length === 0) {
+                return null;
+              }
+              return (
+                <div
+                  data-testid="offer-hub-crosslinks"
+                  className="pt-2.5 border-t border-midnight-mouth/10 flex flex-col gap-2"
+                >
+                  <h3 className="font-[var(--font-wallop)] font-semibold text-[12.5px] sm:text-[14px] text-midnight-mouth">
+                    Guides, comparisons &amp; stacks featuring {offer.identity.name}
+                  </h3>
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                    {cmpHubs.map((cmp) => {
+                      const href = `/compare/${cmp.slug}`;
+                      const shortLabel = cmp.heading.replace(/\s+[—-]\s+.*$/, '').trim();
+                      return (
+                        <a
+                          key={cmp.slug}
+                          href={href}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate(href);
+                          }}
+                          onMouseEnter={() => prefetchRouteWithData(href)}
+                          className="bg-paper text-midnight-mouth hover:bg-bubblegum-pink font-[var(--font-wallop)] font-semibold text-[11.5px] sm:text-[12.5px] rounded-full px-3 py-1.5 min-h-[30px] inline-flex items-center gap-1.5 border border-midnight-mouth/10 transition-colors"
+                        >
+                          <span className="font-[var(--font-mono)] text-[10px] uppercase tracking-wider text-ink/60">
+                            vs
+                          </span>
+                          <span>{shortLabel}</span>
+                        </a>
+                      );
+                    })}
+                    {altHubs.map((hub) => {
+                      const href = `/alternatives/${hub.slug}`;
+                      return (
+                        <a
+                          key={hub.slug}
+                          href={href}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate(href);
+                          }}
+                          onMouseEnter={() => prefetchRouteWithData(href)}
+                          className="bg-paper text-midnight-mouth hover:bg-sky-blue/40 font-[var(--font-wallop)] font-semibold text-[11.5px] sm:text-[12.5px] rounded-full px-3 py-1.5 min-h-[30px] inline-flex items-center gap-1.5 border border-midnight-mouth/10 transition-colors"
+                        >
+                          <span className="font-[var(--font-mono)] text-[10px] uppercase tracking-wider text-ink/60">
+                            alt
+                          </span>
+                          <span>{hub.targetName} alternatives</span>
+                        </a>
+                      );
+                    })}
+                    {stackHubs.map((stack) => {
+                      const href = `/stacks/${stack.slug}`;
+                      return (
+                        <a
+                          key={stack.slug}
+                          href={href}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate(href);
+                          }}
+                          onMouseEnter={() => prefetchRouteWithData(href)}
+                          className="bg-paper text-midnight-mouth hover:bg-grass-green/40 font-[var(--font-wallop)] font-semibold text-[11.5px] sm:text-[12.5px] rounded-full px-3 py-1.5 min-h-[30px] inline-flex items-center gap-1.5 border border-midnight-mouth/10 transition-colors"
+                        >
+                          <span className="font-[var(--font-mono)] text-[10px] uppercase tracking-wider text-ink/60">
+                            stack
+                          </span>
+                          <span>{stack.heading}</span>
                         </a>
                       );
                     })}

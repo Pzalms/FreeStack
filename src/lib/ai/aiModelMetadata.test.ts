@@ -53,15 +53,27 @@ describe('AI Models Catalog, Modality Differentiation, Context Window & Brand Lo
       assert.ok(mod, `Missing modality for ${offer.identity.slug}`);
       modalityCounts.set(mod.id, (modalityCounts.get(mod.id) ?? 0) + 1);
 
-      // Speech APIs can specify input in characters instead of a token window.
-      if (offer.classification.resource_type !== 'developer_tool') {
+      // Speech APIs can specify input in characters instead of a token window;
+      // consumer chat apps, local TTS weights, and MLOps software do not expose token windows.
+      if (
+        offer.classification.resource_type !== 'developer_tool' &&
+        offer.classification.resource_type !== 'software'
+      ) {
         const ctx = getAiContextWindow(offer);
-        if (mod.id === 'audio' && offer.classification.resource_type === 'api' && !ctx) {
-          const characterLimit = offer.access.free_limits.some(
-            (limit) => limit.period === 'per request' && /^[1-9]\d* characters$/.test(String(limit.value))
+        if (mod.id === 'audio' && !ctx) {
+          if (offer.classification.resource_type === 'api') {
+            const characterLimit = offer.access.free_limits.some(
+              (limit) => limit.period === 'per request' && /^[1-9]\d* characters$/.test(String(limit.value))
+            );
+            assert.ok(characterLimit, `Expected a character limit per request for ${offer.identity.slug}`);
+            continue;
+          }
+          const isLocalAudioWeights = offer.access.free_limits.some(
+            (limit) =>
+              limit.period === 'ongoing' &&
+              /local|self-hosted|offline/i.test(`${limit.name} ${limit.value}`)
           );
-          assert.ok(characterLimit, `Expected a character limit per request for ${offer.identity.slug}`);
-          continue;
+          if (isLocalAudioWeights) continue;
         }
         assert.ok(ctx && ctx.tokens >= 8000, `Expected valid context window for ${offer.identity.slug}`);
       }

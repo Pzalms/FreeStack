@@ -765,7 +765,7 @@
     "schema_version": "1.0.0",
     "identity": {
       "id": "offer-github-copilot-pro-students",
-      "name": "GitHub Copilot Pro for Students (Free Unlimited AI Coding)",
+      "name": "GitHub Copilot Student (Free AI Credits Plan)",
       "slug": "github-copilot-pro-students",
       "provider": "GitHub",
       "logo_url": null
@@ -784,13 +784,18 @@
         "GitHub Pack"
       ]
     },
-    "description": "Free GitHub Copilot Pro ($10/month value) for verified students through GitHub Education — featuring unlimited code completions, Copilot Chat, multi-model selection (Claude, GPT-4o, Gemini), and CLI assistance.",
+    "description": "Free GitHub Copilot Student plan for verified students through GitHub Education. Since June 1, 2026, Copilot transitioned to usage-based GitHub AI Credits (1 AI credit = $0.01 USD): verified students receive a monthly allowance of AI credits with auto model selection only, and third-party agents are excluded.",
     "access": {
       "free_limits": [
         {
-          "name": "GitHub Copilot Pro",
-          "value": "$0/month (normally $10/month)",
+          "name": "GitHub Copilot Student plan",
+          "value": "$0/month (verified students)",
           "period": "while student verified"
+        },
+        {
+          "name": "GitHub AI Credits",
+          "value": "Monthly allowance (1 AI credit = $0.01 USD; auto model selection only)",
+          "period": "per month"
         },
         {
           "name": "IDE & CLI integrations",
@@ -809,7 +814,9 @@
         "auto_renewal": "Does not auto-charge; expires if student status is not renewed."
       },
       "restrictions": [
-        "Must first be approved for GitHub Education / Student Developer Pack."
+        "Must first be approved for GitHub Education / Student Developer Pack.",
+        "Since June 1, 2026, Copilot bills chat, agents, code review, and CLI usage via GitHub AI Credits (1 credit = $0.01 USD).",
+        "On Copilot Student, models use auto model selection only and third-party agents are excluded; exact monthly student credit count is not published on the main plans table."
       ]
     },
     "eligibility": {
@@ -822,36 +829,49 @@
     "links": {
       "official": "https://github.com/features/copilot",
       "signup": "https://education.github.com/pack",
-      "documentation": "https://github.com/features/copilot",
+      "documentation": "https://docs.github.com/en/copilot/get-started/plans",
       "pricing": "https://github.com/features/copilot/plans"
     },
     "evidence": {
       "sources": [
         {
-          "id": "src-copilot-students",
-          "url": "https://github.com/features/copilot",
-          "source_type": "student_page",
-          "checked_at": "2026-12-10"
+          "id": "src-copilot-docs-plans",
+          "url": "https://docs.github.com/en/copilot/get-started/plans",
+          "source_type": "official_docs",
+          "checked_at": "2026-12-23"
+        },
+        {
+          "id": "src-copilot-pricing-plans",
+          "url": "https://github.com/features/copilot/plans",
+          "source_type": "official_pricing",
+          "checked_at": "2026-12-23"
         }
       ],
       "claims": [
         {
-          "source_id": "src-copilot-students",
+          "source_id": "src-copilot-docs-plans",
           "field_path": "access.free_limits[0]",
-          "quote": "GitHub Copilot Pro is free for verified students, teachers, and maintainers of popular open source projects.",
+          "quote": "Copilot Student Free An allowance of GitHub AI Credits Excludes third-party agents Auto model selection only",
           "confidence": "high",
-          "notes": null
+          "notes": "Live-verified HTTP 200 on 2026-12-23. Docs also state: 'On Copilot Free and Copilot Student plans, access to models is available through auto model selection only.'"
+        },
+        {
+          "source_id": "src-copilot-pricing-plans",
+          "field_path": "access.free_limits[1]",
+          "quote": "GitHub AI Credits are how you pay for AI usage in GitHub Copilot. Every plan includes a monthly allowance: 1 AI credit = $0.01 USD.",
+          "confidence": "high",
+          "notes": "Live-verified HTTP 200 on 2026-12-23. Paid plans (Pro/Pro+/Max) list explicit Base+Flex credits and unlimited inline completions; Copilot Free lists 2,000 completions/month; docs do not print a numeric student credit cap directly in the plans table."
         }
       ]
     },
     "verification": {
       "status": "verified",
-      "last_verified_at": "2026-12-10",
-      "notes": "Live-verified 200 OK."
+      "last_verified_at": "2026-12-23",
+      "notes": "Live-verified docs.github.com/en/copilot/get-started/plans and github.com/features/copilot/plans on 2026-12-23."
     },
     "metadata": {
       "created_at": "2026-11-16",
-      "updated_at": "2026-12-10",
+      "updated_at": "2026-12-23",
       "featured": true,
       "contributor": "freestack-core"
     }
@@ -2493,7 +2513,7 @@
         "GitHub Pack"
       ]
     },
-    "description": "$13 USD per month in Heroku platform credits for 24 months ($312 total value, or $156/year) for verified GitHub Student Developer Pack members — covering Eco/Basic dynos and Mini Heroku Postgres.",
+    "description": "$13 USD per month in Heroku platform credits for 24 months ($312 total value, or $156/year) for verified GitHub Student Developer Pack members — covering Eco/Basic dynos and Mini Heroku Postgres. Note: on February 6, 2026, Heroku moved to a sustaining engineering model (clarified December 4, 2026: existing apps, credit-card billing, and dashboard signups continue, while new Enterprise Account contracts are limited).",
     "access": {
       "free_limits": [
         {
@@ -2518,7 +2538,8 @@
         "auto_renewal": "Credits expire after 24 months; scale down dynos before expiration."
       },
       "restrictions": [
-        "Does not apply to paid third-party Marketplace add-ons outside Salesforce/Heroku services."
+        "Does not apply to paid third-party Marketplace add-ons outside Salesforce/Heroku services.",
+        "Platform status (Feb 6, 2026; clarified Dec 4, 2026): Heroku operates under sustaining engineering; existing apps and standard signups remain active, while new Enterprise Account contracts are available only in limited cases."
       ]
     },
     "eligibility": {
@@ -2538,29 +2559,42 @@
       "sources": [
         {
           "id": "src-heroku-students",
-          "url": "https://www.heroku.com/github-students",
+          "url": "https://www.heroku.com/github-students/",
           "source_type": "student_page",
-          "checked_at": "2026-12-10"
+          "checked_at": "2026-12-23"
+        },
+        {
+          "id": "src-heroku-status-update",
+          "url": "https://www.heroku.com/blog/an-update-on-heroku/",
+          "source_type": "other",
+          "checked_at": "2026-12-23"
         }
       ],
       "claims": [
         {
           "source_id": "src-heroku-students",
           "field_path": "access.free_limits[0]",
-          "quote": "Eligible students receive $13 USD in platform credits per month for 24 months through the GitHub Student Developer Pack.",
+          "quote": "If you are registered with the GitHub Student Developer Pack, you are eligible to receive platform credits worth $13 per month for 24 months (for a total value of $312).",
           "confidence": "high",
-          "notes": null
+          "notes": "Live-verified HTTP 200 on 2026-12-23. Requires age 18+ and a valid credit or debit card on file."
+        },
+        {
+          "source_id": "src-heroku-status-update",
+          "field_path": "access.restrictions[1]",
+          "quote": "You can continue to use Heroku with no changes to pricing, billing, service, or day-to-day usage. However, new Enterprise Account contracts for Heroku are only available in limited cases.",
+          "confidence": "high",
+          "notes": "Originally published Feb 6, 2026 (sustaining engineering model); clarified Dec 4, 2026 on heroku.com/blog/an-update-on-heroku/ (live-verified HTTP 200 on 2026-12-23)."
         }
       ]
     },
     "verification": {
       "status": "verified",
-      "last_verified_at": "2026-12-10",
-      "notes": "Live-verified 200 OK."
+      "last_verified_at": "2026-12-23",
+      "notes": "Live-verified heroku.com/github-students/ and heroku.com/blog/an-update-on-heroku/ on 2026-12-23."
     },
     "metadata": {
       "created_at": "2026-11-16",
-      "updated_at": "2026-12-10",
+      "updated_at": "2026-12-23",
       "featured": false,
       "contributor": "freestack-core"
     }

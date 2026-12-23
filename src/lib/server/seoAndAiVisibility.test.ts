@@ -23,6 +23,7 @@ import {
   COMPARISON_HUBS,
   STACK_BLUEPRINTS,
 } from '../seo/seoHubs';
+import { STACK_BLUEPRINTS_COUNT } from '../seo/seoHubCounts';
 import { buildCategoryTitle, buildOfferFaqItems, buildOfferTitle, clampDescription } from '../seo/faqs';
 import { OfferCatalogIndex } from './offerCatalogIndex';
 import { parseOffersQuery } from './offersQueryParams';
@@ -1739,6 +1740,8 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         'www.freestack.io',
         'freestack.dev',
         'www.freestack.dev',
+        'thefreestack.dev',
+        'www.thefreestack.dev',
       ]) {
         const res = await fetch(`${baseUrl}/category/mcp/page/2?sort=name`, {
           headers: { 'X-Forwarded-Host': host },
@@ -1847,9 +1850,39 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
       );
       assert.equal(await handledQuery.text(), '<html>filtered</html>');
 
+      // /compare query-parameter variants must always emit X-Robots-Tag: noindex, follow,
+      // even if an upstream response already carried an X-Robots-Tag header.
+      for (const param of ['a=supabase', 'b=neon', 'c=turso', 'q=postgres']) {
+        const handledCompare = await pages404Middleware({
+          next: async () =>
+            new Response('<html>compare</html>', {
+              status: 200,
+              headers: {
+                'Content-Type': 'text/html; charset=utf-8',
+                'X-Robots-Tag': 'index, follow',
+              },
+            }),
+          request: new Request(`https://thefreestack.com/compare?${param}`),
+        });
+        assert.equal(handledCompare.status, 200);
+        assert.equal(
+          handledCompare.headers.get('X-Robots-Tag'),
+          'noindex, follow',
+          `/compare?${param} must emit X-Robots-Tag: noindex, follow on Pages`
+        );
+      }
+
       // Single-origin consolidation: www/legacy hosts 301 to the apex before
       // the downstream handler runs, preserving path + query string.
-      for (const legacyHost of ['www.thefreestack.com', 'freestack.ai.studio', 'freestack.io', 'freestack.dev', 'freestack.pages.dev']) {
+      for (const legacyHost of [
+        'www.thefreestack.com',
+        'freestack.ai.studio',
+        'freestack.io',
+        'freestack.dev',
+        'thefreestack.dev',
+        'www.thefreestack.dev',
+        'freestack.pages.dev',
+      ]) {
         const handledLegacy = await pages404Middleware({
           next: async () => new Response('<html>must not run</html>', { status: 200 }),
           request: new Request(`https://${legacyHost}/category/mcp/page/2?sort=name`),
@@ -2414,7 +2447,12 @@ describe('On-Page SEO, SSR Crawlability & AI Visibility', () => {
         new Set(slugs).size,
         'stack slugs must be unique'
       );
-      assert.equal(slugs.length, 16, 'Phase 5 requires exactly 16 stacks');
+      assert.ok(slugs.length >= 16, 'Phase 5 requires at least 16 stacks');
+      assert.equal(
+        slugs.length,
+        STACK_BLUEPRINTS_COUNT,
+        'STACK_BLUEPRINTS length must match STACK_BLUEPRINTS_COUNT'
+      );
       for (const stack of STACK_BLUEPRINTS) {
         const slots = stack.layers.map((l) => l.slot);
         assert.equal(

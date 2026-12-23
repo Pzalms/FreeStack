@@ -227,7 +227,7 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
     shortLabel: 'Official MCP',
     title: 'Official MCP Servers for Claude & Cursor | FreeStack',
     description:
-      'Explore 450+ official Model Context Protocol (MCP) servers maintained by providers for Claude Desktop, Cursor, Windsurf, and AI coding agents.',
+      'Explore 450+ official Model Context Protocol (MCP) servers from providers for Claude Desktop, Cursor, Devin Desktop (formerly Windsurf), and AI agents.',
     heroEyebrow: 'Model Context Protocol',
     heroHeading: 'Official MCP Servers Maintained by Providers',
     heroSummary:
@@ -254,7 +254,7 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
       {
         question: 'Which AI coding tools work with these MCP servers?',
         answer:
-          'Standard MCP servers work with Claude Desktop, Claude Code, Cursor, Windsurf, VS Code MCP clients, and any custom agent framework implementing the Model Context Protocol.',
+          'Standard MCP servers work with Claude Desktop, Claude Code, Cursor, Devin Desktop (formerly Windsurf), VS Code MCP clients, and any custom agent framework implementing the Model Context Protocol.',
       },
       {
         question: 'Should I review permissions before connecting an MCP server?',
@@ -564,7 +564,7 @@ export const SEO_COLLECTIONS: readonly SeoCollectionDefinition[] = [
       {
         question: 'Do any always-free cloud providers still ask for a credit card?',
         answer:
-          'Some hyperscalers (like AWS, GCP, or Oracle Cloud Always Free) require identity verification with a payment card, while platforms like Cloudflare Pages, Vercel Hobby, Netlify, and GitHub Pages require no card. Each card rule is labeled explicitly.',
+          'Some hyperscalers (like AWS, GCP, or Oracle Cloud Always Free) require identity verification with a payment card, while platforms like Cloudflare Pages, Vercel Hobby (personal / non-commercial only under ToS §4), Netlify, and GitHub Pages require no card. Each card rule is labeled explicitly.',
       },
       {
         question: 'Can I host full-stack Node.js or Python apps for free?',

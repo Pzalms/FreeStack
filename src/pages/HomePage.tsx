@@ -3,7 +3,6 @@ import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
 import type { CategoryColorToken } from '../types/resource';
 import {
   CATEGORIES,
-  NO_CREDIT_CARD_OFFERS_COUNT,
   getCategoryCounts,
   getLearningOffers,
   getRecentlyVerifiedOffers,
@@ -15,7 +14,12 @@ import {
   computeSlideScrollLeft,
 } from '../lib/utils/carousel';
 import { SEO_COLLECTIONS } from '../lib/seo/collections';
-import { ALTERNATIVE_HUBS, COMPARISON_HUBS, STACK_BLUEPRINTS } from '../lib/seo/seoHubs';
+import {
+  ALTERNATIVE_HUBS_COUNT,
+  COMPARISON_HUBS_COUNT,
+  HOME_CURATED_STACK_COUNTS,
+  STACK_BLUEPRINTS_COUNT,
+} from '../lib/seo/seoHubCounts';
 import { trackFunnelEvent } from '../lib/analytics/funnel';
 import { SearchBar } from '../components/search/SearchBar';
 import { ResourceCard } from '../components/offers/ResourceCard';
@@ -76,38 +80,105 @@ const HOME_CURATED_STACKS: ReadonlyArray<{
   {
     slug: 'no-credit-card',
     label: 'No Credit Card Required',
-    subtitle: `${NO_CREDIT_CARD_OFFERS_COUNT.toLocaleString('en-US')}+ tools · Zero billing card`,
+    subtitle: `${HOME_CURATED_STACK_COUNTS.noCreditCard.toLocaleString('en-US')} tools · Zero billing card`,
     color: 'grass-green',
   },
   {
     slug: 'free-llm-apis',
     label: 'Free AI & LLM APIs',
-    subtitle: '109 AI models · RPM & context limits',
+    subtitle: `${HOME_CURATED_STACK_COUNTS.freeLlmApis.toLocaleString('en-US')} LLM APIs · RPM & context limits`,
     color: 'sky-blue',
   },
   {
     slug: 'official-mcp-servers',
     label: 'Official MCP Servers',
-    subtitle: '456 official · Claude & Cursor',
+    subtitle: `${HOME_CURATED_STACK_COUNTS.officialMcpServers.toLocaleString('en-US')} official · Claude & Cursor`,
     color: 'sunshine-yellow',
   },
   {
     slug: 'no-api-key-apis',
     label: 'No-API-Key Public APIs',
-    subtitle: '1,150+ endpoints · Instant JSON',
+    subtitle: `${HOME_CURATED_STACK_COUNTS.noApiKeyApis.toLocaleString('en-US')} endpoints · Instant JSON`,
     color: 'tangerine',
   },
   {
     slug: 'cors-enabled-apis',
     label: 'CORS-Enabled Web APIs',
-    subtitle: '1,098+ web APIs · Direct browser fetch()',
+    subtitle: `${HOME_CURATED_STACK_COUNTS.corsEnabledApis.toLocaleString('en-US')} web APIs · Direct browser fetch()`,
     color: 'bubblegum-pink',
   },
   {
     slug: 'free-databases-no-card',
     label: 'Free Databases (No Card)',
-    subtitle: '124+ Postgres, Redis & edge SQL · $0',
+    subtitle: `${HOME_CURATED_STACK_COUNTS.freeDatabasesNoCard.toLocaleString('en-US')} Postgres, Redis & edge SQL · $0`,
     color: 'grass-green',
+  },
+];
+
+const HOME_DECISION_HUBS: ReadonlyArray<{
+  href: string;
+  count: string;
+  title: string;
+  description: string;
+  cta: string;
+  logos: ReadonlyArray<string>;
+  pills: ReadonlyArray<{ label: string; href: string }>;
+}> = [
+  {
+    href: '/alternatives',
+    count: `${ALTERNATIVE_HUBS_COUNT} hubs`,
+    title: 'Free Alternatives',
+    description: 'Open-source & free replacements for Claude Code, Cursor, Postman, and Heroku.',
+    cta: 'Browse alternatives',
+    logos: [
+      '/logos/model-claude.svg',
+      '/logos/brand-cursor.svg',
+      '/logos/brand-postman.svg',
+      '/logos/brand-heroku.svg',
+    ],
+    pills: [
+      { label: 'Claude Code', href: '/alternatives/claude-code' },
+      { label: 'Cursor', href: '/alternatives/cursor' },
+      { label: 'Postman', href: '/alternatives/postman' },
+      { label: 'Heroku', href: '/alternatives/heroku' },
+    ],
+  },
+  {
+    href: '/compare',
+    count: `${COMPARISON_HUBS_COUNT} guides`,
+    title: 'Free Tier Comparisons',
+    description: 'Side-by-side free quotas, sleep rules, commercial limits, and card checks.',
+    cta: 'Compare free tiers',
+    logos: [
+      '/logos/supabase.svg',
+      '/logos/brand-firebase.svg',
+      '/logos/vercel.svg',
+      '/logos/brand-n8n.svg',
+    ],
+    pills: [
+      { label: 'Supabase vs Firebase', href: '/compare/supabase-vs-firebase' },
+      { label: 'Vercel vs Netlify', href: '/compare/vercel-vs-netlify' },
+      { label: 'n8n vs Zapier', href: '/compare/n8n-vs-zapier' },
+      { label: 'Postman vs Bruno', href: '/compare/postman-vs-bruno' },
+    ],
+  },
+  {
+    href: '/stacks',
+    count: `${STACK_BLUEPRINTS_COUNT} blueprints`,
+    title: '$0 Starter Stacks',
+    description: 'Ready-made zero-cost tech stacks for SaaS MVPs, AI agents, and student apps.',
+    cta: 'Explore stacks',
+    logos: [
+      '/logos/cloudflare.svg',
+      '/logos/resend.svg',
+      '/logos/github.svg',
+    ],
+    pills: [
+      { label: 'SaaS MVP', href: '/stacks/full-stack-saas-mvp' },
+      { label: 'Vibe Coding', href: '/stacks/vibe-coding-stack' },
+      { label: 'RAG Chatbot', href: '/stacks/rag-chatbot-stack' },
+      { label: 'No-Card Stack', href: '/stacks/no-credit-card-beginner-stack' },
+    ],
   },
 ];
 
@@ -274,7 +345,121 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. Learning Highlights (Mobile-Only Horizontal Touch Swipe Carousel; Desktop Grid Unchanged) */}
+      {/* 4. High-Intent Decision Hubs (Alternatives, Comparisons & $0 Starter Stacks) */}
+      <section
+        aria-label="Replace paid dev tools for $0"
+        className="max-w-[1360px] w-full mx-auto px-3 sm:px-6 lg:px-8"
+      >
+        <div className="bg-paper rounded-[16px] sm:rounded-[26px] border border-midnight-mouth/10 p-3.5 sm:p-7 md:p-8 flex flex-col gap-4 sm:gap-5">
+          <div className="flex flex-col gap-1 sm:gap-1.5 max-w-2xl">
+            <p className="font-[var(--font-mono)] text-[11px] font-bold uppercase tracking-[0.06em] text-midnight-mouth/65">
+              REPLACE PAID TOOLS FOR $0
+            </p>
+            <h2 className="font-[var(--font-wallop)] font-extrabold text-[19px] sm:text-[28px] lg:text-[32px] leading-[1.1] tracking-[-0.03em] text-midnight-mouth">
+              Replace paid dev tools for $0
+            </h2>
+            <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[14.5px] leading-[1.45] text-ink/80">
+              Free alternatives, free-tier comparisons, and $0 tech stacks — verified against official docs with card rules upfront.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            {HOME_DECISION_HUBS.map((hub) => (
+              <article
+                key={hub.href}
+                className="bg-daylight rounded-[16px] sm:rounded-[20px] border border-midnight-mouth/10 hover:border-midnight-mouth/25 p-4 sm:p-5 flex flex-col justify-between h-full gap-4 spring-card"
+              >
+                <div className="flex flex-col gap-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-[var(--font-mono)] text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.04em] text-midnight-mouth/70 tabular-nums">
+                      {hub.count}
+                    </span>
+                    <div className="flex items-center -space-x-1.5" aria-hidden="true">
+                      {hub.logos.map((logoSrc) => (
+                        <span
+                          key={logoSrc}
+                          className="inline-flex items-center justify-center w-6.5 h-6.5 p-1 rounded-full bg-paper border border-midnight-mouth/12"
+                        >
+                          <img
+                            src={logoSrc}
+                            alt=""
+                            width={16}
+                            height={16}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-contain"
+                          />
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <h3 className="font-[var(--font-wallop)] font-extrabold text-[17px] sm:text-[19px] leading-[1.18] tracking-[-0.02em] text-midnight-mouth">
+                    <a
+                      href={hub.href}
+                      onClick={(e) => {
+                        trackFunnelEvent('hub_click');
+                        go(e, hub.href);
+                      }}
+                      onMouseEnter={() => prefetchRouteWithData(hub.href)}
+                      onFocus={() => prefetchRouteWithData(hub.href)}
+                      onPointerDown={() => prefetchRouteWithData(hub.href)}
+                      className="hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
+                    >
+                      {hub.title}
+                    </a>
+                  </h3>
+
+                  <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[13.5px] leading-[1.45] text-ink/80">
+                    {hub.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {hub.pills.map((pill) => (
+                      <a
+                        key={pill.href}
+                        href={pill.href}
+                        onClick={(e) => {
+                          trackFunnelEvent('hub_click');
+                          go(e, pill.href);
+                        }}
+                        onMouseEnter={() => prefetchRouteWithData(pill.href)}
+                        onFocus={() => prefetchRouteWithData(pill.href)}
+                        onPointerDown={() => prefetchRouteWithData(pill.href)}
+                        className="inline-flex items-center min-h-[28px] rounded-full bg-paper border border-midnight-mouth/12 px-2.5 py-1 font-[var(--font-wallop)] font-semibold text-[11.5px] leading-none text-midnight-mouth hover:bg-midnight-mouth hover:text-daylight hover:border-midnight-mouth transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                      >
+                        {pill.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-midnight-mouth/8">
+                  <a
+                    href={hub.href}
+                    onClick={(e) => {
+                      trackFunnelEvent('hub_click');
+                      go(e, hub.href);
+                    }}
+                    onMouseEnter={() => prefetchRouteWithData(hub.href)}
+                    onFocus={() => prefetchRouteWithData(hub.href)}
+                    onPointerDown={() => prefetchRouteWithData(hub.href)}
+                    className="group/cta inline-flex items-center gap-1.5 font-[var(--font-wallop)] font-bold text-[12.5px] sm:text-[13.5px] text-midnight-mouth hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 rounded-sm"
+                  >
+                    <span>{hub.cta}</span>
+                    <ArrowRight
+                      className="w-3.5 h-3.5 transition-transform duration-150 group-hover/cta:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Learning Highlights (Mobile-Only Horizontal Touch Swipe Carousel; Desktop Grid Unchanged) */}
       <section className="max-w-[1360px] w-full mx-auto px-3 sm:px-6 lg:px-8 content-visibility-auto">
         <div className="bg-sunshine-yellow rounded-[16px] sm:rounded-[26px] p-3 sm:p-8 md:p-10 overflow-hidden sm:overflow-visible">
           <div className="text-center max-w-2xl mx-auto mb-3 sm:mb-8">
@@ -436,11 +621,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 6. Curated Free Developer Stacks (Compact Expressive Sticker Tiles + Semantic SEO Links) */}
+      {/* 7. Popular Free Tool Lists (Compact Expressive Sticker Tiles + Semantic SEO Links) */}
       <section className="max-w-[1360px] w-full mx-auto px-3 sm:px-6 lg:px-8 content-visibility-auto">
         <div className="text-center max-w-2xl mx-auto mb-3 sm:mb-5">
           <h2 className="font-[var(--font-wallop)] font-extrabold text-[19px] sm:text-[30px] lg:text-[34px] leading-[1.08] tracking-[-0.03em] text-midnight-mouth">
-            Popular free developer stacks
+            Popular free tool lists
           </h2>
           <p className="font-[var(--font-inter)] text-[12px] sm:text-[14.5px] leading-[1.38] sm:leading-[1.45] text-ink/80 mt-1 sm:mt-1.5">
             Curated guides filtered by no-card rules, no-API-key REST endpoints, CORS support, and official MCP servers.
@@ -500,173 +685,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <span>View all {SEO_COLLECTIONS.length} curated guides</span>
             <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
           </a>
-        </div>
-      </section>
-
-      {/* 7. High-Intent Decision Hubs (Alternatives, Comparisons, $0 Stacks & 2026 Report) */}
-      <section
-        aria-label="Free alternatives, comparisons, and starter stacks"
-        className="max-w-[1360px] w-full mx-auto px-3 sm:px-6 lg:px-8 content-visibility-auto"
-      >
-        <div className="bg-paper rounded-[16px] sm:rounded-[26px] border border-midnight-mouth/10 p-3.5 sm:p-7 md:p-8 flex flex-col gap-3.5 sm:gap-5">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1.5 sm:gap-4">
-            <div>
-              <h2 className="font-[var(--font-wallop)] font-extrabold text-[19px] sm:text-[28px] lg:text-[32px] leading-[1.1] tracking-[-0.03em] text-midnight-mouth">
-                Compare &amp; replace paid tools
-              </h2>
-              <p className="font-[var(--font-inter)] text-[12.5px] sm:text-[14.5px] leading-[1.42] text-ink/80 mt-1">
-                Direct alternatives, side-by-side free-tier checks, and complete $0 blueprints verified against official docs.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3.5">
-            {[
-              {
-                href: '/alternatives',
-                count: `${ALTERNATIVE_HUBS.length} hubs`,
-                title: 'Free Alternatives',
-                description: 'Open-source & $0 replacements for Claude Code, Cursor, Heroku, and Firebase.',
-                cta: 'Browse alternatives',
-                logos: [
-                  { src: '/logos/model-claude.svg', alt: 'Claude Code' },
-                  { src: '/logos/brand-cursor.svg', alt: 'Cursor' },
-                  { src: '/logos/brand-heroku.svg', alt: 'Heroku' },
-                ],
-                compactOnMobile: false,
-              },
-              {
-                href: '/compare',
-                count: `${COMPARISON_HUBS.length} guides`,
-                title: 'Head-to-Head Comparisons',
-                description: 'Side-by-side free limits, sleep rules, and credit card requirements.',
-                cta: 'Compare free tiers',
-                logos: [
-                  { src: '/logos/supabase.svg', alt: 'Supabase' },
-                  { src: '/logos/neon.svg', alt: 'Neon' },
-                  { src: '/logos/cloudflare.svg', alt: 'Cloudflare' },
-                ],
-                compactOnMobile: false,
-              },
-              {
-                href: '/stacks',
-                count: `${STACK_BLUEPRINTS.length} blueprints`,
-                title: '$0 Starter Stacks',
-                description: 'Zero-cost combinations for SaaS MVPs, AI agents, and student apps.',
-                cta: 'Explore stacks',
-                logos: [
-                  { src: '/logos/cloudflare.svg', alt: 'Cloudflare' },
-                  { src: '/logos/resend.svg', alt: 'Resend' },
-                  { src: '/logos/github.svg', alt: 'GitHub' },
-                ],
-                compactOnMobile: false,
-              },
-              {
-                href: '/reports/free-tier-state-2026',
-                count: '2026 report',
-                title: 'Free Tier State Report',
-                description: 'Live stats on no-card availability, MCP growth, and AI quotas.',
-                cta: 'Read report',
-                logos: [] as Array<{ src: string; alt: string }>,
-                compactOnMobile: true,
-              },
-            ].map((hub) =>
-              hub.compactOnMobile ? (
-                <a
-                  key={hub.href}
-                  href={hub.href}
-                  onClick={(e) => {
-                    trackFunnelEvent('hub_click');
-                    go(e, hub.href);
-                  }}
-                  onMouseEnter={() => prefetchRouteWithData(hub.href)}
-                  onFocus={() => prefetchRouteWithData(hub.href)}
-                  onPointerDown={() => prefetchRouteWithData(hub.href)}
-                  className="group bg-daylight rounded-[12px] sm:rounded-[18px] border border-transparent hover:border-midnight-mouth/25 px-3 py-2.5 sm:p-4.5 flex flex-row lg:flex-col items-center lg:items-stretch justify-between gap-2.5 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
-                >
-                  <div className="flex flex-row lg:flex-col items-center lg:items-start gap-2.5 lg:gap-1.5 min-w-0 w-full lg:w-auto">
-                    <div className="flex items-center lg:justify-between lg:w-full gap-2 shrink-0">
-                      <span className="hidden lg:block font-[var(--font-mono)] text-[11.5px] font-semibold uppercase tracking-[0.04em] text-midnight-mouth/70 tabular-nums">
-                        {hub.count}
-                      </span>
-                      <img
-                        src="/badges/state-report-logo.svg?v=5"
-                        alt="FreeStack State of Free Tiers report badge"
-                        width={32}
-                        height={32}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] shrink-0"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="font-[var(--font-wallop)] font-extrabold text-[13.5px] sm:text-[17px] leading-[1.2] tracking-[-0.02em] text-midnight-mouth group-hover:underline underline-offset-4 truncate">
-                        {hub.title}
-                      </h3>
-                      <p className="hidden sm:block font-[var(--font-inter)] text-[12px] sm:text-[13px] leading-[1.45] text-ink/80 mt-0.5">
-                        {hub.description}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1 font-[var(--font-wallop)] font-bold text-[11.5px] sm:text-[13px] text-midnight-mouth shrink-0">
-                    <span className="sm:hidden">{hub.count}</span>
-                    <span className="hidden sm:inline">{hub.cta}</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
-                  </span>
-                </a>
-              ) : (
-                <a
-                  key={hub.href}
-                  href={hub.href}
-                  onClick={(e) => {
-                    trackFunnelEvent('hub_click');
-                    go(e, hub.href);
-                  }}
-                  onMouseEnter={() => prefetchRouteWithData(hub.href)}
-                  onFocus={() => prefetchRouteWithData(hub.href)}
-                  onPointerDown={() => prefetchRouteWithData(hub.href)}
-                  className="group bg-daylight rounded-[14px] sm:rounded-[18px] border border-transparent hover:border-midnight-mouth/25 p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
-                >
-                  <div className="flex flex-col gap-1.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-[var(--font-mono)] text-[10.5px] sm:text-[11.5px] font-semibold uppercase tracking-[0.04em] text-midnight-mouth/70 tabular-nums">
-                        {hub.count}
-                      </span>
-                      <div className="flex items-center -space-x-1.5" aria-hidden="true">
-                        {hub.logos.map((logo) => (
-                          <span
-                            key={logo.src}
-                            className="inline-flex items-center justify-center w-6 h-6 p-1 rounded-full bg-paper border border-midnight-mouth/12"
-                          >
-                            <img
-                              src={logo.src}
-                              alt={`${hub.title} logo`}
-                              width={16}
-                              height={16}
-                              loading="lazy"
-                              decoding="async"
-                              className="w-full h-full object-contain"
-                            />
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <h3 className="font-[var(--font-wallop)] font-extrabold text-[15px] sm:text-[17px] leading-[1.2] tracking-[-0.02em] text-midnight-mouth group-hover:underline underline-offset-4">
-                      {hub.title}
-                    </h3>
-                    <p className="font-[var(--font-inter)] text-[12px] sm:text-[13px] leading-[1.42] text-ink/80">
-                      {hub.description}
-                    </p>
-                  </div>
-
-                  <span className="inline-flex items-center gap-1.5 font-[var(--font-wallop)] font-bold text-[12px] sm:text-[13px] text-midnight-mouth pt-0.5">
-                    <span>{hub.cta}</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
-                  </span>
-                </a>
-              )
-            )}
-          </div>
         </div>
       </section>
 

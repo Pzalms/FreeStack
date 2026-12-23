@@ -31,6 +31,8 @@ const LEGACY_HOSTS = [
   'www.freestack.io',
   'freestack.dev',
   'www.freestack.dev',
+  'thefreestack.dev',
+  'www.thefreestack.dev',
 ];
 
 function argValue(name: string): string | undefined {

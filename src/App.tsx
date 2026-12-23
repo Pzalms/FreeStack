@@ -4,11 +4,6 @@ import { getBackNavigationMeta } from './lib/router/navigationHistory';
 import { getCategoryBySlug, getOfferBySlug } from './lib/data/resources';
 import { parseCategoryPagePath } from './lib/data/pagination';
 import { getSeoCollectionBySlug } from './lib/seo/collections';
-import {
-  getAlternativeHubBySlug,
-  getComparisonHubBySlug,
-  getStackBlueprintBySlug,
-} from './lib/seo/seoHubs';
 import { EXPLORE_TITLE, HOME_TITLE } from './lib/seo/catalogStats';
 import { buildCategoryTitle, buildOfferTitle } from './lib/seo/faqs';
 import { isLikelyNetworkOrLoadMessage } from './lib/errors/errorClassification';
@@ -259,6 +254,42 @@ export default function App() {
       return;
     }
 
+    let cancelled = false;
+    const isAltDetail = pathname.startsWith('/alternatives/');
+    const isCompareDetail = pathname.startsWith('/compare/');
+    const isStackDetail = pathname.startsWith('/stacks/');
+    if (isAltDetail || isCompareDetail || isStackDetail) {
+      void import('./lib/seo/seoHubs')
+        .then(
+          ({
+            getAlternativeHubBySlug,
+            getComparisonHubBySlug,
+            getStackBlueprintBySlug,
+          }) => {
+            if (cancelled) return;
+            if (isAltDetail) {
+              const slug = pathname.replace('/alternatives/', '').replace(/\/$/, '');
+              const hub = getAlternativeHubBySlug(slug);
+              document.title = hub ? hub.title : 'Page Not Found (404) — FreeStack';
+            } else if (isCompareDetail) {
+              const slug = pathname.replace('/compare/', '').replace(/\/$/, '');
+              const hub = getComparisonHubBySlug(slug);
+              document.title = hub ? hub.title : 'Page Not Found (404) — FreeStack';
+            } else {
+              const slug = pathname.replace('/stacks/', '').replace(/\/$/, '');
+              const stack = getStackBlueprintBySlug(slug);
+              document.title = stack ? stack.title : 'Page Not Found (404) — FreeStack';
+            }
+          }
+        )
+        .catch(() => {
+          // Keep existing document.title (e.g. SSR title) if chunk load fails; route boundary handles recovery.
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
+
     let title = HOME_TITLE;
     if (pathname === '/explore') title = EXPLORE_TITLE;
     else if (pathname === '/collections') title = 'Curated Free Developer Stacks & Guides | FreeStack';
@@ -290,21 +321,9 @@ export default function App() {
     else if (pathname === '/status') title = 'Free-Tier Verification Status | FreeStack';
     else if (pathname === '/submit') title = 'Submit a Free Developer Tool or MCP | FreeStack';
     else if (pathname === '/alternatives') title = 'Free Alternatives to Paid Dev Tools | FreeStack';
-    else if (pathname.startsWith('/alternatives/')) {
-      const slug = pathname.replace('/alternatives/', '').replace(/\/$/, '');
-      const hub = getAlternativeHubBySlug(slug);
-      title = hub ? hub.title : 'Page Not Found (404) — FreeStack';
-    } else if (pathname === '/compare') title = 'Side-by-Side Free Tier Comparisons | FreeStack';
-    else if (pathname.startsWith('/compare/')) {
-      const slug = pathname.replace('/compare/', '').replace(/\/$/, '');
-      const hub = getComparisonHubBySlug(slug);
-      title = hub ? hub.title : 'Page Not Found (404) — FreeStack';
-    } else if (pathname === '/stacks') title = '$0 Developer Starter Stack Blueprints | FreeStack';
-    else if (pathname.startsWith('/stacks/')) {
-      const slug = pathname.replace('/stacks/', '').replace(/\/$/, '');
-      const stack = getStackBlueprintBySlug(slug);
-      title = stack ? stack.title : 'Page Not Found (404) — FreeStack';
-    } else if (pathname === '/reports/free-tier-state-2026')
+    else if (pathname === '/compare') title = 'Side-by-Side Free Tier Comparisons | FreeStack';
+    else if (pathname === '/stacks') title = '$0 Developer Starter Stack Blueprints | FreeStack';
+    else if (pathname === '/reports/free-tier-state-2026')
       title = 'State of Developer Free Tiers (2026) | FreeStack';
     else if (pathname === '/saved') title = 'Saved Free Developer Stack — FreeStack';
     else if (pathname === '/about') title = 'About FreeStack & Verification Policy — FreeStack';
